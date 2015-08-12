@@ -1,4 +1,4 @@
-[[images/hystrix-logo-tagline-640.png]]
+[[images/peloton-logo.jpg]]
 
 1. <a href="#what">What Is Peloton?</a>
 1. <a href="#purpose">What Is Peloton For?</a>
