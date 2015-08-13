@@ -36,7 +36,17 @@
     2. ordered list (level:1)
 4. ordered list (level:0)
 
-<!--- surround by asterisks/underscores for italics --->
+<!--- surround by asterisks/underscores for italics; mixing doesn't work --->
 *italics*
 _italics again_
-*am I italics_
+*not italics_
+
+<!--- surround by double asterisks/underscores for bold; mixing doesn't work --->
+**bold**
+__bold again__
+__not bold**
+
+<!--- surround by triple asterisks/underscores for italics & bold; mixing doesn't work --->
+***italics & bold***
+___italics & bold again___
+*_*not italics and bold*_*
