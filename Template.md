@@ -1,16 +1,23 @@
 
 <!--- There are 5 header sizes, 6th one is the same size as 5th but greyed out --->
-# Header 1 
-## Header 2
-### Header 3
-#### Header 4
-##### Header 5
-###### Header 5Grey
+# Header 1 <!--- Huge --->
+## Header 2 <!--- Big --->
+### Header 3 <!--- Medium --->
+#### Header 4 <!--- Small --->
+##### Header 5 <!--- Tiny --->
+###### Header 5Grey <!--- Tiny Grey --->
 
-<!--- *,-,+ all these can be used for unordered list --->
+<!--- *,-,+ all these can be used for unordered list; these can be mixed --->
 + hi
 + hello
 - what's up
 - howdy
 * how're you doing
 * how's life
+
+<!--- digits are used for ordered lists; the actual digit doesn't matter --->
+1.  For ordered lists, put a number and a period
+2.  On each line that you want numbered.
+9.  It doesn't actually have to be the correct number order
+5.  Just as long as each line has a number
+
