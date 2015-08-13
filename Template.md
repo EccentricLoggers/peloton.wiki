@@ -72,10 +72,14 @@ ___italics & bold again___
 
 
 <!--- links can be inline-style with or without title --->
-[link to google without title](https://www.google.com)
-[link to google with title](https://www.google.com "google, going to become a subsidiary of alphabet")
+[link to google without title](https://www.google.com)  
+<!--- hover on the below link to see the title --->
+[link to google with title](https://www.google.com "google, going to become a subsidiary of alphabet")  
 
 
-
+<!--- use back-ticks (aka back-quotes) for highlighting --->
+one should `highlight` important stuff  
+but highlighting should be used `sparingly`
+`coz excessive highlighting beats the purpose`
 
 
