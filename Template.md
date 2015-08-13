@@ -36,20 +36,24 @@
     2. ordered list (level:1)
 4. ordered list (level:0)
 
+<!--- 2 trailing spaces mark new line --->
+this line has 2 trailing spaces  
+hence this is a new line and not tagged along with the previous line
+
 <!--- surround by asterisks/underscores for italics; mixing doesn't work --->
-*italics*
-_italics again_
-*not italics_
+*italics*  
+_italics again_  
+*not italics_  
 
 <!--- surround by double asterisks/underscores for bold; mixing doesn't work --->
-**bold**
-__bold again__
-__not bold**
+**bold**  
+__bold again__  
+__not bold**  
 
 <!--- surround by triple asterisks/underscores for italics & bold; mixing doesn't work --->
-***italics & bold***
-___italics & bold again___
-*_*not italics and bold*_*
+***italics & bold***  
+___italics & bold again___  
+*_*not italics and bold*_*  
 
 <!--- table with columns separated by pipes, : may be used for alignment --->
 <!--- pipes at the extreme left and right are not required --->
