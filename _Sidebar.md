@@ -1,6 +1,8 @@
 * [Home](https://github.com/cmu-db/peloton/wiki)
 * [Dependencies](https://github.com/cmu-db/peloton/wiki/Dependencies)
 * [Installation](https://github.com/cmu-db/peloton/wiki/Installation)
+* [Testing](https://github.com/cmu-db/peloton/wiki/Testing)
+* [Development](https://github.com/cmu-db/peloton/wiki/Development)
 * [Configuration](https://github.com/cmu-db/peloton/wiki/Configuration)
 * [Dashboard](https://github.com/cmu-db/peloton/wiki/Dashboard)
 * [FAQ](https://github.com/cmu-db/peloton/wiki/FAQ)
