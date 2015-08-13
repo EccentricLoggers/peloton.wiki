@@ -79,7 +79,9 @@ ___italics & bold again___
 
 <!--- use back-ticks (aka back-quotes) for highlighting --->
 one should `highlight` important stuff  
-but highlighting should be used `sparingly`
-`coz excessive highlighting beats the purpose`
+but highlighting should be used `sparingly`  
+`coz excessive highlighting beats the purpose`  
 
 
+<!--- Notes with lightbulbs --->
+[!!]  Hope the bulb draws your attention
