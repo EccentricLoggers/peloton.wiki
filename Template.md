@@ -21,3 +21,18 @@
 9.  It doesn't actually have to be the correct number order
 5.  Just as long as each line has a number
 
+<!--- add 4 spaces for nested list --->
+1. ordered list (level:0)
+    * unordered list, (level:1)
+    + unordered list, (level:1)
+7. ordered list (level:0)
+    3. ordered list (level:1)
+        3. ordered list (level:2)
+            - unordered list (level:3)
+                * unordered list (level:4)
+                - unordered list (level:4)
+            + unordered list (level:3)
+        1. ordered list (level:2)
+    2. ordered list (level:1)
+4. ordered list (level:0)
+
