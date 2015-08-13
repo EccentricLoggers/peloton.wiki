@@ -36,3 +36,7 @@
     2. ordered list (level:1)
 4. ordered list (level:0)
 
+<!--- surround by asterisks/underscores for italics --->
+*italics*
+_italics again_
+*am I italics_
