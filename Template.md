@@ -50,3 +50,19 @@ __not bold**
 ***italics & bold***
 ___italics & bold again___
 *_*not italics and bold*_*
+
+<!--- table with columns separated by pipes, : may be used for alignment --->
+<!--- pipes at the extreme left and right are not required --->
+| Name | Age | Sports Preference |
+| ---- | ---:|:-----------------:|
+| ABC  | 16  |   Basketball      |
+| XYZ  | 24  |   Tennis          |
+| PQR  | 41  |   Fencing         |
+
+
+
+
+
+
+
+
