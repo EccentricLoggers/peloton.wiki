@@ -1,6 +1,3 @@
-## Installation
-
-
 ### Ubuntu Quick Setup
 
 ```
