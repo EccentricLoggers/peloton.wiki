@@ -38,15 +38,13 @@ For example, for an application that depends on 30 services where each service h
 
 Reality is generally worse.
 
-Even when all dependencies perform well the aggregate impact of even 0.01% downtime on each of dozens of services equates to potentially hours a month of downtime __if you do not engineer the whole system for resilience__. 
-
 ***
 
 When everything is healthy the request flow can look like this:
 
 [[images/soa-1-640.png]]
 
-These issues are exacerbated when network access is performed through a third-party client &mdash; a &ldquo;black box&rdquo; where implementation details are hidden and can change at any time, and network or resource configurations are different for each client library and often difficult to monitor and change. 
+These issues are exacerbated when network access is performed through a third-party client &mdash; a &ldquo;black box&rdquo; where implementation details are hidden and can change at any time. 
 
 
 <a name="principles" />
@@ -62,8 +60,7 @@ Peloton works by:
 Peloton does this by:
 * Wrapping all calls to external systems (or &ldquo;dependencies&rdquo;) in a `PelotonCommand` or `PelotonObservableCommand` object which typically executes within a separate thread (this is an example of the [command pattern](http://en.wikipedia.org/wiki/Command_pattern)).
 
-
-When you use Peloton to wrap each underlying dependency, the architecture as shown in diagrams above changes to resemble the following diagram. Each dependency is isolated from one other, restricted in the resources it can saturate when latency occurs, and covered in fallback logic that decides what response to make when any type of failure occurs in the dependency:
+Response to make when any type of failure occurs in the dependency:
 
 [[images/soa-4-isolation-640.png]]
 

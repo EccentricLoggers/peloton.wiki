@@ -1,2 +1,1 @@
-**CMU DB Group**  
-[Site](http://db.cs.cmu.edu/)  
+**Carnegie Mellon University Database Group** [Website](http://db.cs.cmu.edu/)  
