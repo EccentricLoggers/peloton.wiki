@@ -2,8 +2,8 @@
 ![[images/peloton-logo.jpg|width=200px]](https://github.com/cmu-db/peloton "Peloton")
 </div>
 
-<p align="center">
-  <img src="images/peloton-logo.jpg"/>
+<p align="right">
+  <img src="./images/peloton-logo.jpg"/>
 </p>
 
 [images/peloton-logo.jpg|width=200px]
