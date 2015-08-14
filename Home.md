@@ -1,19 +1,5 @@
-<!---
-<div align="right" style="float: right;">
-  [[images/peloton-logo.jpg|width=200px]]
-</div>
 
-[[images/peloton-logo.jpg|width=200px]]
---->
-
-
-1. <a href="#what">What Is Peloton?</a>
-1. <a href="#purpose">What Is Peloton For?</a>
-1. <a href="#problem">What Problem Does Peloton Solve?</a>
-1. <a href="#principles">What Design Principles Underlie Peloton?</a>
-1. <a href="#how">How Does Peloton Accomplish Its Goals?</a>
-
-|<ul><li><a href="#what">What Is Peloton?</a></li><li><a href="#purpose">What Is Peloton For?</a></li><li><a href="#problem">What Problem Does Peloton Solve?</a></li><li><a href="#principles">What Design Principles Underlie Peloton?</a></li><li><a href="#how">How Does Peloton Accomplish Its Goals?</a></li></ul>|[[images/peloton-logo.jpg|width=200px]]|
+|<ol><li><a href="#what">What Is Peloton?</a></li><li><a href="#purpose">What Is Peloton For?</a></li><li><a href="#problem">What Problem Does Peloton Solve?</a></li><li><a href="#principles">What Design Principles Underlie Peloton?</a></li><li><a href="#how">How Does Peloton Accomplish Its Goals?</a></li></ol>|[[images/peloton-logo.jpg|width=200px]]|
 |:-----------|-----------:|
 
 
