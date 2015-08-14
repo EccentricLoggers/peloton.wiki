@@ -1,3 +1,8 @@
+<div style="float: right">
+![[images/peloton-logo.jpg|width=200px]](https://github.com/cmu-db/peloton "Peloton")
+</div>
+
+
 [images/peloton-logo.jpg|width=200px]
 
 1. <a href="#what">What Is Peloton?</a>
