@@ -1,9 +1,10 @@
+<!---
 <div align="right" style="float: right;">
   [[images/peloton-logo.jpg|width=200px]]
 </div>
 
 [[images/peloton-logo.jpg|width=200px]]
-
+--->
 
 
 1. <a href="#what">What Is Peloton?</a>
