@@ -1,4 +1,4 @@
-<div align="right">
+<div align="right" style="float: right;">
   [[images/peloton-logo.jpg|width=200px]]
 </div>
 
