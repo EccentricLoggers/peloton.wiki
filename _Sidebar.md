@@ -8,10 +8,10 @@
 ### Development
 * [Testing](https://github.com/cmu-db/peloton/wiki/Testing)
 * [Development](https://github.com/cmu-db/peloton/wiki/Development)
-* [Hacking Postgres](https://github.com/cmu-db/peloton/wiki/Hacking-Postgres)
 
 ### Documentation
-* [Postgres](https://github.com/cmu-db/peloton/wiki/Postgres)
+* [Understanding Postgres](https://github.com/cmu-db/peloton/wiki/Postgres)
+* [Postgres Modifications](https://github.com/cmu-db/peloton/wiki/Postgres-Modifications)
 
 ### Miscellaneous
 * [FAQ](https://github.com/cmu-db/peloton/wiki/FAQ)
