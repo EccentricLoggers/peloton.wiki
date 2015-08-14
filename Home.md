@@ -1,6 +1,6 @@
-<p align="right">
+<div align="right">
   [[images/peloton-logo.jpg|width=200px]]
-</p>
+</div>
 
 
 1. <a href="#what">What Is Peloton?</a>
