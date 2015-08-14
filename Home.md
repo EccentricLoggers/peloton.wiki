@@ -1,5 +1,4 @@
-
-[[images/peloton-logo.jpg|width=200px]]{: float: right; }
+<img align="right" src="images/peloton-logo.jpg" alt="" width="188" height="288">
 
 1. <a href="#what">What Is Peloton?</a>
 1. <a href="#purpose">What Is Peloton For?</a>
