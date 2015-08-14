@@ -12,7 +12,8 @@
 1. <a href="#principles">What Design Principles Underlie Peloton?</a>
 1. <a href="#how">How Does Peloton Accomplish Its Goals?</a>
 
-
+|Quick Links|Peloton Logo|
+|-----------|-----------:|
 |<ul><li><a href="#what">What Is Peloton?</a></li><li><a href="#purpose">What Is Peloton For?</a></li><li><a href="#problem">What Problem Does Peloton Solve?</a></li><li><a href="#principles">What Design Principles Underlie Peloton?</a></li><li><a href="#how">How Does Peloton Accomplish Its Goals?</a></li></ul> | [[images/peloton-logo.jpg|width=200px]]|
 
 
