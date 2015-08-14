@@ -2,13 +2,12 @@
 
 We use Eclipse for our development. The following instructions assume that you have installed EGit plug-in to enable Eclipse to work with Git repositories and have correctly configured your SSH keys in Github to enable passwordless access.
 
-```
-1. Create a new workspace for Eclipse (if necessary)
-2. Select File -> Import -> Git -> Projects from Git.
-3. When the next panel comes up, click the Clone button.  
-   In the next window, enter the path to the Github repository into the URI field  
-   at Location: git@github.com:cmu-db/peloton.git.  
-   Click Next.
+1. ```Create a new workspace for Eclipse (if necessary)```
+2. ```Select File -> Import -> Git -> Projects from Git.```
+3. ```When the next panel comes up, click the Clone button.  
+   In the next window, enter the path to the Github repository  
+   into the URI field at Location: git@github.com:cmu-db/peloton.git.  
+   Click Next.```
 4. In the next panel you can select which branches you wish to clone  
    from the remote repository.  
    You most likely only need to clone master.  
@@ -24,10 +23,9 @@ We use Eclipse for our development. The following instructions assume that you h
    Click Next.
 8. In the next page, check the peloton checkbox  
    Click Finish.
-```
+
 
 ### Source Code Formatting
-
 
 The following steps will configure Eclipse to use the default formatting specifications for peloton.
 
