@@ -1,10 +1,7 @@
-
 <p align="right">
-  <img src="./images/peloton-logo.jpg"/>
   [[images/peloton-logo.jpg|width=200px]]
 </p>
 
-[[images/peloton-logo.jpg|width=200px]]
 
 1. <a href="#what">What Is Peloton?</a>
 1. <a href="#purpose">What Is Peloton For?</a>
