@@ -6,6 +6,7 @@
 * [Installation] (https://github.com/cmu-db/peloton/wiki/Installation)
 
 ### Development
+* [Environment Setup](https://github.com/cmu-db/peloton/wiki/Environment-Setup)
 * [Development] (https://github.com/cmu-db/peloton/wiki/Development)
 * [Testing] (https://github.com/cmu-db/peloton/wiki/Testing)
 * [Adding Test Cases] (https://github.com/cmu-db/peloton/wiki/Test-Cases)

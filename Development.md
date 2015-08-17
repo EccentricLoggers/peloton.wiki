@@ -1,53 +1,109 @@
-### Environment Setup
+### Starting Peloton under GDB
+Debugging multi-process applications like PostgreSQL has historically been very painful with GDB. Thankfully with recent 7.x releases, this has been improved greatly by "inferiors" (GDB's term for multiple debugged processes).
 
-We use Eclipse for our development. The following instructions assume that you have installed EGit plug-in to enable Eclipse to work with Git repositories and have correctly configured your SSH keys in Github to enable passwordless access.
+NB! This is still quite fragile, so don't expect to be able to do this in production.
 
-1.  ```Create a new workspace for Eclipse (if necessary)```
+#### Stop server
+pg_ctl -D /path/to/data stop -m fast
+#### Launch postgres via gdb
+gdb --args postgres -D /path/to/data
 
-2.  ```Select File -> Import -> Git -> Projects from Git.```
+Now, in the GDB shell, use these commands to set up an environment:
 
-3.  ```When the next panel comes up, click the Clone button.  
-    In the next window, enter the path to the Github repository  
-    into the URI field at Location: git@github.com:cmu-db/peloton.git.  
-    Click Next.
-    ```
+#### We have scroll bars in the year 2012!
+set pagination off
+#### Attach to both parent and child on fork
+set detach-on-fork off
+#### Stop/resume all processes
+set schedule-multiple on
+ 
+#### Usually don't care about these signals
+handle SIGUSR1 noprint nostop
+handle SIGUSR2 noprint nostop
+ 
+#### Ugly hack so we don't break on process exit
+python gdb.events.exited.connect(lambda x: [gdb.execute('inferior 1'), gdb.post_event(lambda: gdb.execute('continue'))])
+ 
+#### Phew! Run it.
+run
 
-4.  ```In the next panel you can select which branches you wish to clone  
-    from the remote repository.  
-    You most likely only need to clone master.  
-    Click Next.
-    ```
-
-5.  ```Select the location on your local machine where you wish to store  
-    your cloned repository.  
-    You can leave the other defaults.  
-    Click Finish.
-    ```
-
-6.  ```It will now begin to pull down the repository.  
-    Once it’s finished, select peloton.  
-    Click Next.
-    ```
-
-7.  ```In the next panel, select the 'Import Existing Projects' option at the top  
-    Click Next.
-    ```
-
-8.  ```In the next page, check the peloton checkbox  
-    Click Finish.
-    ```
+To get a list of processes, run info inferior. To switch to another process, run inferior NUM. 
 
 
-### Source Code Formatting
 
-The following steps will configure Eclipse to use the default formatting specifications for peloton.
 
-1.  ```Open the peloton project in Eclipse.```
+### Debugging with GDB
+valgrind
 
-2.  ```Navigate to Project -> Properties -> C/C++ General.```
+valgrind is useful to find memory problems in Postgres, try to use with something like the attached.
 
-3.  ```Click the Formatter option in the left-hand menu.  
-    Select the 'Enable project-specific settings' checkbox at the top.  
-    Click the Import button.  
-    Select the eclipse-cpp-google-style.xml file in third_party/eclipse directory.
-    ```
+valgrind --suppress
+valgrind \
+    --suppressions=$PG_SOURCE/src/tools/valgrind.supp \
+    --trace-children=yes --track-origins=yes --read-var-info=yes \
+    postgres -D REST_OF_ARGS
+                                                                                                                                                                                                                                                       
+
+### Debugging with Valgrind
+valgrind
+
+valgrind is useful to find memory problems in Postgres, try to use with something like the attached.
+
+valgrind --suppress
+valgrind \
+    --suppressions=$PG_SOURCE/src/tools/valgrind.supp \
+    --trace-children=yes --track-origins=yes --read-var-info=yes \
+    postgres -D REST_OF_ARGS
+    
+#### Profiling with Perf
+The Linux kernel comes with a performance analysis tool called perf that can even be used on production servers to analyze the call stack of a server, or a process. This is useful to find the bottlenecks of a query processing or simply of a server running and improve those.
+
+It is usually found in the package "perf", at least it is the case of RHEL, CentOS and ArchLinux.
+
+/proc/sys/kernel/perf_event_paranoid can be used to restrict access to the performance counters.
+
+    2, allow only user-space measurements
+    1, allow both kernel and user measurements (default)
+    0, allow access to CPU-specific data
+    -1, no paranoid at all
+
+Record information
+
+Profile system as long as needed, can be cancelled with Ctl-C:
+
+perf record -a -g
+
+Profile system for a given period of time:
+
+perf record -a -g -s sleep $TIME_IN_SECONDS
+
+For the duration of a command:
+
+perf record -a -g -s -- $COMMAND
+
+Different things can be recorded:
+
+    -a to profile the whole system
+    -p $PID to profile only the given PID
+    -u $USER to profile only the given user
+
+Reports are saved by default in $HOME/perf.data. Old reports are renamed as $HOME/perf.data.old.
+Real-time measurement
+
+This is done by perf top, like system-wide profiling:
+
+perf top
+
+Profiling without accumulating stats:
+
+perf top -z
+
+View records
+
+View profile recorded:
+
+perf report -n
+
+With a graph:
+
+perf report -g
