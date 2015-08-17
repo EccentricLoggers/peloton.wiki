@@ -14,9 +14,6 @@ Short history
 
 The following links provide more context around Peloton and the challenges that it attempts to address:
 
-* [&ldquo;Making Netflix API More Resilient&rdquo;](http://techblog.netflix.com/2011/12/making-netflix-api-more-resilient.html)
-
-
 <a name="purpose" />
 ## What Is Peloton For?
 
@@ -40,12 +37,6 @@ Reality is generally worse.
 
 ***
 
-When everything is healthy the request flow can look like this:
-
-[[images/soa-1-640.png]]
-
-These issues are exacerbated when network access is performed through a third-party client &mdash; a &ldquo;black box&rdquo; where implementation details are hidden and can change at any time. 
-
 
 <a name="principles" />
 ## What Design Principles Underlie Peloton?
@@ -53,15 +44,10 @@ These issues are exacerbated when network access is performed through a third-pa
 Peloton works by:
 * Preventing any single dependency from using up all container (such as Tomcat) user threads.
 
-
 <a name="how" />
 ## How Does Peloton Accomplish Its Goals?
 
 Peloton does this by:
 * Wrapping all calls to external systems (or &ldquo;dependencies&rdquo;) in a `PelotonCommand` or `PelotonObservableCommand` object which typically executes within a separate thread (this is an example of the [command pattern](http://en.wikipedia.org/wiki/Command_pattern)).
-
-Response to make when any type of failure occurs in the dependency:
-
-[[images/soa-4-isolation-640.png]]
 
 Learn more about [[How It Works]] and [[How To Use]].
