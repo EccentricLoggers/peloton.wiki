@@ -61,9 +61,9 @@ It is usually found in the `package "perf"`, at least it is the case of RHEL, Ce
 
 /proc/sys/kernel/perf_event_paranoid can be used to restrict access to the performance counters.
 
-    2, allow only user-space measurements
-    1, allow both kernel and user measurements (default)
-    0, allow access to CPU-specific data
+     2, allow only user-space measurements
+     1, allow both kernel and user measurements (default)
+     0, allow access to CPU-specific data
     -1, no paranoid at all
 
 
