@@ -7,7 +7,7 @@ Welcome to the Peloton wiki. Please choose your topic from the sidebar on the ri
 <a name="what" />
 ## What Is Peloton?
 
-**Peloton is a distributed DBMS designed for next-generation storage technologies and hybrid transaction/analytical processing (HTAP) workloads.**
+Peloton is a distributed DBMS designed for next-generation storage technologies and hybrid transaction/analytical processing (HTAP) workloads.
 
 <a name="purpose" />
 ## What Is Peloton For?
