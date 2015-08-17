@@ -11,12 +11,14 @@ Launch postgres via gdb
 
 Now, in the GDB shell, use these commands to set up an environment:
 
-#### We have scroll bars in the year 2012!
-set pagination off
-#### Attach to both parent and child on fork
-set detach-on-fork off
-#### Stop/resume all processes
-set schedule-multiple on
+We have scroll bars in the year 2012!
+>`set pagination off`
+
+Attach to both parent and child on fork
+>`set detach-on-fork off`
+
+Stop/resume all processes
+>`set schedule-multiple on`
  
 #### Usually don't care about these signals
 handle SIGUSR1 noprint nostop
