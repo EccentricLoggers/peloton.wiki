@@ -1,3 +1,15 @@
+### Build Peloton in Debug Mode
+
+```
+./bootstrap
+
+cd build  
+../configure --enable-debug  
+
+make -j4  
+sudo make -j4 install
+```
+
 ### Test terminal
 
 ```
