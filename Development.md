@@ -101,6 +101,34 @@ Reports are saved by default in $HOME/perf.data. Old reports are renamed as $HOM
 	perf report -g
 
 
+### Debugging with Strace
+
+
+	## Run peloton under strace
+	strace -o trace.server -f -t peloton -D /path/to/data
+
+	## Run psql under strace
+	strace -o trace.client -f -t psql postgres
+
+The first flag is `-f`, which tells strace to follow the forked processes. The `-o` flag sends all the output to a file. We can also use the `-ff` flag, that sends the output corresponding to each forked process to a separate file. Very handy, that. Finally, we add a `-t` flag, which prepends each line with a timestamp.
+
+
+### Miscellaneous Commands
+
+	## List the peloton processes
+	pgrep "peloton" | xargs ps fp
+	
+	## Kill all the peloton processes
+	pkill -9 peloton
+	
+	## List all the files ending with .cpp extension
+	find . -name "*.cpp" -exec ls {} \;
+	
+	## Replace all foo with bar
+	find . -name "*.cpp" -exec sed -i 's/foo/bar/' {} \;
+	
+Also, take a look at the shell script `run.sh` in `/scripts/oltpbenchmark`
+
 
 ### Useful Links
 * [Starting Postgres under GDB] (https://wiki.postgresql.org/wiki/Getting_a_stack_trace_of_a_running_PostgreSQL_backend_on_Linux/BSD#Starting_Postgres_under_GDB)
