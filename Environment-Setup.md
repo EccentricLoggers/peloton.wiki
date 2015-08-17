@@ -1,3 +1,10 @@
+### Recommended Tools
+ 
+ * eclipse-4.4 [Eclipse Luna](http://difusal.blogspot.com/2014/07/how-to-install-eclipse-luna-44-on-ubuntu.html)
+ * tmux [Terminal Multiplexer](https://tmux.github.io/)
+ * zsh  [Z Shell](http://www.zsh.org/)
+
+
 ### Environment Setup
 
 We use `Eclipse` for our development. The following instructions assume that you have installed `EGit plug-in` to enable Eclipse to work with Git repositories and have correctly configured your `SSH keys` in Github to enable passwordless access.
@@ -44,4 +51,3 @@ The following steps will configure Eclipse to use the default formatting specifi
     Select the `Enable project-specific settings` checkbox at the top.  
     Click the Import button.  
     Select the `eclipse-cpp-google-style.xm` file in `third_party/eclipse` directory.
- 
