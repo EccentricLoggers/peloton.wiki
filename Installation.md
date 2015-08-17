@@ -1,7 +1,7 @@
 ### Ubuntu Quick Setup
 
 ```
-sudo apt-get install g++ pkg-config libtool libtbb-dev libjson-spirit-dev
+sudo apt-get install g++ pkg-config libtool libtbb-dev libjson-spirit-dev \
 libreadline-dev libmm-dev libdw-dev libssl-dev
 ```
 
