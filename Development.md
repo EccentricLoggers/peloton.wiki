@@ -6,10 +6,10 @@ NB! This is still quite fragile, so don't expect to be able to do this in produc
 
 
 	## Stop server  
-    pg_ctl -D /path/to/data stop -m fast
+	pg_ctl -D /path/to/data stop -m fast
 
 	## Launch postgres via gdb  
-    gdb --args postgres -D /path/to/data
+	gdb --args postgres -D /path/to/data
    
 
    Now, in the GDB shell, use these commands to set up an environment:
@@ -17,41 +17,40 @@ NB! This is still quite fragile, so don't expect to be able to do this in produc
 	##We have scroll bars in the year 2015!  
 	set pagination off
 
-   ##Attach to both parent and child on fork  
-   set detach-on-fork off
+	##Attach to both parent and child on fork  
+	set detach-on-fork off
 
-   ##Stop/resume all processes  
-   set schedule-multiple on
+	##Stop/resume all processes  
+	set schedule-multiple on
  
-   ##Usually don't care about these signals  
-   handle SIGUSR1 noprint nostop
-   handle SIGUSR2 noprint nostop
+	##Usually don't care about these signals  
+	handle SIGUSR1 noprint nostop
+	handle SIGUSR2 noprint nostop
  
-   ##Ugly hack so we don't break on process exit  
-   python gdb.events.exited.connect(lambda x: [gdb.execute('inferior 1'), gdb.post_event(lambda: gdb.execute('continue'))])
+	##Ugly hack so we don't break on process exit  
+	python gdb.events.exited.connect(lambda x: [gdb.execute('inferior 1'), gdb.post_event(lambda: gdb.execute('continue'))])
  
-   ##Phew! Run it  
-   run
+	##Phew! Run it  
+	run
 
-   ##To get a list of processes  
-   run info inferior
+	##To get a list of processes  
+	run info inferior
 
-   ##To switch to another process  
-   run inferior NUM
+	##To switch to another process  
+	run inferior NUM
                                                                                                                                                                                                                                                        
 
 ### Debugging with Valgrind
 
 Valgrind is useful to find memory problems in Postgres.  
 
-```
-   ##Try to use with something like the attached.  
-   valgrind --suppress
-   valgrind \
+	##Try to use with something like the attached.  
+	valgrind --suppress
+	valgrind \
     --suppressions=$PG_SOURCE/src/tools/valgrind.supp \
     --trace-children=yes --track-origins=yes --read-var-info=yes \
     postgres -D REST_OF_ARGS
-```
+
 
 
 #### Profiling with Perf
@@ -68,17 +67,16 @@ It is usually found in the `package "perf"`, at least it is the case of RHEL, Ce
     -1, no paranoid at all
 
 
-```
 Record information
 
-   ##Profile system as long as needed, can be cancelled with Ctrl-C  
-   perf record -a -g
+	##Profile system as long as needed, can be cancelled with Ctrl-C  
+	perf record -a -g
 
-   ##Profile system for a given period of time  
-   perf record -a -g -s sleep $TIME_IN_SECONDS
+	##Profile system for a given period of time  
+	perf record -a -g -s sleep $TIME_IN_SECONDS
 
-   ##For the duration of a command  
-   perf record -a -g -s -- $COMMAND
+	##For the duration of a command  
+	perf record -a -g -s -- $COMMAND
 
 Different things can be recorded:
 
@@ -88,19 +86,20 @@ Different things can be recorded:
 
 Reports are saved by default in $HOME/perf.data. Old reports are renamed as $HOME/perf.data.old.
 
-   ##Real-time measurement is done by perf top, like system-wide profiling  
-   perf top
+	##Real-time measurement is done by perf top, like system-wide profiling  
+	perf top
 
-   ##Profiling without accumulating stats
-   perf top -z
+	##Profiling without accumulating stats
+	perf top -z
 
- ### View records  
-   ##View profile recorded
-   perf report -n
+ Viewing the records
+   
+	##View profile recorded
+	perf report -n
 
-   ##With a graph
-   perf report -g
-```
+	##With a graph
+	perf report -g
+
 
 
 ### Useful Links
