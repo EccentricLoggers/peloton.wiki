@@ -20,17 +20,21 @@ Attach to both parent and child on fork
 Stop/resume all processes
 >`set schedule-multiple on`
  
-#### Usually don't care about these signals
-handle SIGUSR1 noprint nostop
-handle SIGUSR2 noprint nostop
+Usually don't care about these signals
+>`handle SIGUSR1 noprint nostop`
+>`handle SIGUSR2 noprint nostop`
  
-#### Ugly hack so we don't break on process exit
-python gdb.events.exited.connect(lambda x: [gdb.execute('inferior 1'), gdb.post_event(lambda: gdb.execute('continue'))])
+Ugly hack so we don't break on process exit
+>`python gdb.events.exited.connect(lambda x: [gdb.execute('inferior 1'), gdb.post_event(lambda: gdb.execute('continue'))])`
  
-#### Phew! Run it.
-run
+Phew! Run it.
+>`run`
 
-To get a list of processes, run info inferior. To switch to another process, run inferior NUM. 
+To get a list of processes
+>`run info inferior.`
+
+To switch to another process
+>`run inferior NUM.` 
 
 
 
