@@ -10,8 +10,9 @@ NB! This is still quite fragile, so don't expect to be able to do this in produc
 
    ##Launch postgres via gdb  
    gdb --args postgres -D /path/to/data
+   
 
-Now, in the GDB shell, use these commands to set up an environment:
+   Now, in the GDB shell, use these commands to set up an environment:
 
    ##We have scroll bars in the year 2015!  
    set pagination off
@@ -44,13 +45,14 @@ Now, in the GDB shell, use these commands to set up an environment:
 
 Valgrind is useful to find memory problems in Postgres.  
 
+```
    ##Try to use with something like the attached.  
    valgrind --suppress
    valgrind \
     --suppressions=$PG_SOURCE/src/tools/valgrind.supp \
     --trace-children=yes --track-origins=yes --read-var-info=yes \
     postgres -D REST_OF_ARGS
-
+```
 
 
 #### Profiling with Perf
@@ -66,6 +68,8 @@ It is usually found in the `package "perf"`, at least it is the case of RHEL, Ce
     0, allow access to CPU-specific data
     -1, no paranoid at all
 
+
+```
 Record information
 
    ##Profile system as long as needed, can be cancelled with Ctrl-C  
@@ -97,6 +101,7 @@ Reports are saved by default in $HOME/perf.data. Old reports are renamed as $HOM
 
    ##With a graph
    perf report -g
+```
 
 
 ### Useful Links
