@@ -5,6 +5,7 @@
 * [Installation] (https://github.com/cmu-db/peloton/wiki/Installation)
 * [Dependencies] (https://github.com/cmu-db/peloton/wiki/Dependencies)
 * [Try out Terminal] (https://github.com/cmu-db/peloton/wiki/Terminal-Access)
+
 ### Development
 * [Environment Setup](https://github.com/cmu-db/peloton/wiki/Environment-Setup)
 * [Development] (https://github.com/cmu-db/peloton/wiki/Development)
