@@ -9,7 +9,7 @@ NB! This is still quite fragile, so don't expect to be able to do this in produc
 	pg_ctl -D /path/to/data stop -m fast
 
 	## Launch postgres via gdb  
-	gdb --args postgres -D /path/to/data
+	gdb --args peloton -D /path/to/data
    
 
    Now, in the GDB shell, use these commands to set up an environment:
@@ -42,14 +42,14 @@ NB! This is still quite fragile, so don't expect to be able to do this in produc
 
 ### Debugging with Valgrind
 
-Valgrind is useful to find memory problems in Postgres.  
+Valgrind is useful to find memory problems in Peloton.  
 
 	## Try to use with something like the attached.  
 	valgrind --suppress
 	valgrind \
     --suppressions=$PG_SOURCE/src/tools/valgrind.supp \
     --trace-children=yes --track-origins=yes --read-var-info=yes \
-    postgres -D REST_OF_ARGS
+    peloton -D REST_OF_ARGS
 
 
 
