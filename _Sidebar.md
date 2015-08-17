@@ -4,7 +4,7 @@
 ### Installation
 * [Installation] (https://github.com/cmu-db/peloton/wiki/Installation)
 * [Dependencies] (https://github.com/cmu-db/peloton/wiki/Dependencies)
-* [Try out Terminal] (https://github.com/cmu-db/peloton/wiki/Terminal-Access)
+* [Try out Terminal] (https://github.com/cmu-db/peloton/wiki/Terminal)
 
 ### Development
 * [Environment Setup](https://github.com/cmu-db/peloton/wiki/Environment-Setup)
@@ -12,6 +12,7 @@
 * [Testing] (https://github.com/cmu-db/peloton/wiki/Testing)
 * [Adding Test Cases] (https://github.com/cmu-db/peloton/wiki/Test-Cases)
 * [Formatting] (https://github.com/cmu-db/peloton/wiki/Formatting)
+* [OLTP Benchmark] (https://github.com/cmu-db/peloton/wiki/OLTPBenchmark)
 
 ### Documentation
 * [Understanding Postgres](https://github.com/cmu-db/peloton/wiki/Postgres)
