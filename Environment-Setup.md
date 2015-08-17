@@ -36,12 +36,12 @@ We use Eclipse for our development. The following instructions assume that you h
 
 The following steps will configure Eclipse to use the default formatting specifications for peloton.
 
-1.  ```Open the peloton project in Eclipse.```
+1.  Open the peloton project in Eclipse.
 
-2.  ```Navigate to Project -> Properties -> C/C++ General.```
+2.  Navigate to `Project -> Properties -> C/C++ General.`
 
-3.  ```Click the Formatter option in the left-hand menu.  
-    Select the 'Enable project-specific settings' checkbox at the top.  
+3.  Click the Formatter option in the left-hand menu.  
+    Select the `Enable project-specific settings` checkbox at the top.  
     Click the Import button.  
-    Select the eclipse-cpp-google-style.xml file in third_party/eclipse directory.
-    ```
+    Select the `eclipse-cpp-google-style.xm` file in `third_party/eclipse` directory.
+ 
