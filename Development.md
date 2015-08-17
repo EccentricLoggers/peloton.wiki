@@ -51,7 +51,7 @@ Now, in the GDB shell, use these commands to set up an environment:
 
    valgrind
 
-   ##valgrind is useful to find memory problems in Postgres, try to use with something like the attached.  
+   ##valgrind is useful to find memory problems in Postgres  try to use with something like the attached.  
    valgrind --suppress
    valgrind \
     --suppressions=$PG_SOURCE/src/tools/valgrind.supp \
