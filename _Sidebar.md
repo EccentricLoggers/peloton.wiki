@@ -2,8 +2,8 @@
 * [Home] (https://github.com/cmu-db/peloton/wiki)
 
 ### Installation
-* [Dependencies] (https://github.com/cmu-db/peloton/wiki/Dependencies)
 * [Installation] (https://github.com/cmu-db/peloton/wiki/Installation)
+* [Dependencies] (https://github.com/cmu-db/peloton/wiki/Dependencies)
 
 ### Development
 * [Environment Setup](https://github.com/cmu-db/peloton/wiki/Environment-Setup)
