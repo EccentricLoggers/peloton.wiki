@@ -44,5 +44,3 @@ Peloton works by:
 
 Peloton does this by:
 * Wrapping all calls to external systems (or &ldquo;dependencies&rdquo;) in a `PelotonCommand` or `PelotonObservableCommand` object which typically executes within a separate thread (this is an example of the [command pattern](http://en.wikipedia.org/wiki/Command_pattern)).
-
-Learn more about [[How It Works]] and [[How To Use]].
