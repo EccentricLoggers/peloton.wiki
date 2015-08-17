@@ -6,8 +6,9 @@ NB! This is still quite fragile, so don't expect to be able to do this in produc
 >Stop server  
 `pg_ctl -D /path/to/data stop -m fast`
 
-Launch postgres via gdb
-* 	gdb --args postgres -D /path/to/data
+
+>Launch postgres via gdb
+`gdb --args postgres -D /path/to/data`
 
 Now, in the GDB shell, use these commands to set up an environment:
 
