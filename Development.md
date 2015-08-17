@@ -3,11 +3,11 @@ Debugging multi-process applications like PostgreSQL has historically been very 
 
 NB! This is still quite fragile, so don't expect to be able to do this in production.
 
-[!!] Stop server
+[!] Stop server
 
 * pg_ctl -D /path/to/data stop -m fast
 
-[!!] Launch postgres via gdb
+[!] Launch postgres via gdb
 
 * 	gdb --args postgres -D /path/to/data
 
