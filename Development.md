@@ -25,35 +25,26 @@ Now, in the GDB shell, use these commands to set up an environment:
    set schedule-multiple on
    ***
  
-   ##Usually don't care about these signals
+   ##Usually don't care about these signals  
    handle SIGUSR1 noprint nostop
    handle SIGUSR2 noprint nostop
+   ***
  
-   ##Ugly hack so we don't break on process exit
+   ##Ugly hack so we don't break on process exit  
    python gdb.events.exited.connect(lambda x: [gdb.execute('inferior 1'), gdb.post_event(lambda: gdb.execute('continue'))])
+   ***
  
-   ##Phew! Run it.
+   ##Phew! Run it  
    run
+   ***
 
-   ##To get a list of processes
-   run info inferior.
+   ##To get a list of processes  
+   run info inferior
+   ***
 
-	##To switch to another process
-run inferior NUM. 
-
-
-
-
-### Debugging with GDB
-valgrind
-
-valgrind is useful to find memory problems in Postgres, try to use with something like the attached.
-
-valgrind --suppress
-valgrind \
-    --suppressions=$PG_SOURCE/src/tools/valgrind.supp \
-    --trace-children=yes --track-origins=yes --read-var-info=yes \
-    postgres -D REST_OF_ARGS
+   ##To switch to another process  
+   run inferior NUM
+   *** 
                                                                                                                                                                                                                                                        
 
 ### Debugging with Valgrind
@@ -69,10 +60,11 @@ valgrind \
 
 
 
-#### Profiling with Perf
-The Linux kernel comes with a performance analysis tool called perf that can even be used on production servers to analyze the call stack of a server, or a process. This is useful to find the bottlenecks of a query processing or simply of a server running and improve those.
 
-It is usually found in the package "perf", at least it is the case of RHEL, CentOS and ArchLinux.
+#### Profiling with Perf
+The `Linux kernel` comes with a `performance analysis tool` called perf that can even be used on production servers to `analyze the call stack` of a server, or a process. This is useful to `find the bottlenecks` of a query processing or simply of a server running and improve those.
+
+It is usually found in the `package "perf"`, at least it is the case of RHEL, CentOS and ArchLinux.
 
 /proc/sys/kernel/perf_event_paranoid can be used to restrict access to the performance counters.
 
@@ -83,17 +75,16 @@ It is usually found in the package "perf", at least it is the case of RHEL, Cent
 
 Record information
 
-Profile system as long as needed, can be cancelled with Ctl-C:
+   ##Profile system as long as needed, can be cancelled with Ctrl-C  
+   perf record -a -g
+   ***
 
-perf record -a -g
+   ##Profile system for a given period of time  
+   perf record -a -g -s sleep $TIME_IN_SECONDS
 
-Profile system for a given period of time:
-
-perf record -a -g -s sleep $TIME_IN_SECONDS
-
-For the duration of a command:
-
-perf record -a -g -s -- $COMMAND
+   ##For the duration of a command  
+   perf record -a -g -s -- $COMMAND
+   ***
 
 Different things can be recorded:
 
@@ -102,25 +93,22 @@ Different things can be recorded:
     -u $USER to profile only the given user
 
 Reports are saved by default in $HOME/perf.data. Old reports are renamed as $HOME/perf.data.old.
-Real-time measurement
 
-This is done by perf top, like system-wide profiling:
+   ##Real-time measurement is done by perf top, like system-wide profiling  
+   perf top
 
-perf top
+   ##Profiling without accumulating stats
+   perf top -z
+   ***
 
-Profiling without accumulating stats:
+ ### View records  
+   ##View profile recorded
+   perf report -n
+   ***
 
-perf top -z
-
-View records
-
-View profile recorded:
-
-perf report -n
-
-With a graph:
-
-perf report -g
+   ##With a graph
+   perf report -g
+   ***
 
 
 ### Useful Links
