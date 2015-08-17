@@ -4,25 +4,25 @@ Debugging multi-process applications like PostgreSQL has historically been very 
 NB! This is still quite fragile, so don't expect to be able to do this in production.
 
 	##Stop server  
-    * pg_ctl -D /path/to/data stop -m fast
+    pg_ctl -D /path/to/data stop -m fast
 
 	##Launch postgres via gdb
-gdb --args postgres -D /path/to/data
+    gdb --args postgres -D /path/to/data
 
 Now, in the GDB shell, use these commands to set up an environment:
 
 	##We have scroll bars in the year 2015!
-set pagination off
+    set pagination off
 
 	##Attach to both parent and child on fork
-set detach-on-fork off
+    set detach-on-fork off
 
 	##Stop/resume all processes
-set schedule-multiple on
+    set schedule-multiple on
  
 	##Usually don't care about these signals
-handle SIGUSR1 noprint nostop
-handle SIGUSR2 noprint nostop
+    handle SIGUSR1 noprint nostop
+    handle SIGUSR2 noprint nostop
  
 	##Ugly hack so we don't break on process exit
 python gdb.events.exited.connect(lambda x: [gdb.execute('inferior 1'), gdb.post_event(lambda: gdb.execute('continue'))])
