@@ -1,16 +1,16 @@
-## Setup Data Directory
-initdb ./data
-cp ../postgresql.conf ./data   [Optional]
+	## Setup Data Directory
+    initdb ./data
+    cp ../postgresql.conf ./data   [Optional]
 
-## Start the Peloton server
-pg_ctl -D ./data start
+    ## Start the Peloton server
+    pg_ctl -D ./data start
 
-## Create a default user
-createuser -s -r postgres
+    ## Create a default user
+  	createuser -s -r postgres
 
-## Connect to the server
-psql postgres
-help
+  	## Connect to the server
+  	psql postgres
+  	help
 
-## Stop the server
-pg_ctl -D ./data stop
+  	## Stop the server
+  	pg_ctl -D ./data stop
