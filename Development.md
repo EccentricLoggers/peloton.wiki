@@ -25,7 +25,7 @@ Usually don't care about these signals
 >`handle SIGUSR2 noprint nostop`
  
 Ugly hack so we don't break on process exit
->`python gdb.events.exited.connect(lambda x: [gdb.execute('inferior 1'), gdb.post_event(lambda: gdb.execute('continue'))])`
+>```python gdb.events.exited.connect(lambda x: [gdb.execute('inferior 1'), gdb.post_event(lambda: gdb.execute('continue'))])```
  
 Phew! Run it.
 >`run`
@@ -61,7 +61,9 @@ valgrind \
     --suppressions=$PG_SOURCE/src/tools/valgrind.supp \
     --trace-children=yes --track-origins=yes --read-var-info=yes \
     postgres -D REST_OF_ARGS
-    
+
+
+
 #### Profiling with Perf
 The Linux kernel comes with a performance analysis tool called perf that can even be used on production servers to analyze the call stack of a server, or a process. This is useful to find the bottlenecks of a query processing or simply of a server running and improve those.
 
