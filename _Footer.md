@@ -6,4 +6,4 @@ guidelines before reporting a new Guard issue or open a pull request.
 
 If you have any questions about the Peloton usage, please send a mail to (peloton-dev@cs.cmu.edu).
 
-*Carnegie Mellon University Database Group** [Website](http://db.cs.cmu.edu/)  
+**Carnegie Mellon University Database Group** [Website](http://db.cs.cmu.edu/)  
