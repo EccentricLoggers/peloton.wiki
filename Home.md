@@ -2,17 +2,12 @@
 |<ol><li><a href="#what">What Is Peloton?</a></li><li><a href="#purpose">What Is Peloton For?</a></li><li><a href="#problem">What Problem Does Peloton Solve?</a></li><li><a href="#principles">What Design Principles Underlie Peloton?</a></li><li><a href="#how">How Does Peloton Accomplish Its Goals?</a></li></ol>|[[images/peloton-logo.jpg|width=200px]]|
 |:-----------|-----------:|
 
+Welcome to the Peloton wiki. Please choose your topic from the sidebar on the right.
 
 <a name="what" />
 ## What Is Peloton?
 
-Short description about Peloton.
-
-#### History of Peloton
-
-Short history
-
-The following links provide more context around Peloton and the challenges that it attempts to address:
+**Peloton is a distributed DBMS designed for next-generation storage technologies and hybrid transaction/analytical processing (HTAP) workloads.**
 
 <a name="purpose" />
 ## What Is Peloton For?
