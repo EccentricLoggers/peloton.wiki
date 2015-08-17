@@ -7,20 +7,23 @@ NB! This is still quite fragile, so don't expect to be able to do this in produc
    pg_ctl -D /path/to/data stop -m fast
    ***
 
-   ##Launch postgres via gdb
+   ##Launch postgres via gdb  
    gdb --args postgres -D /path/to/data
    ***
 
 Now, in the GDB shell, use these commands to set up an environment:
 
-   ##We have scroll bars in the year 2015!
+   ##We have scroll bars in the year 2015!  
    set pagination off
+   ***
 
-   ##Attach to both parent and child on fork
+   ##Attach to both parent and child on fork  
    set detach-on-fork off
+   ***
 
-   ##Stop/resume all processes
+   ##Stop/resume all processes  
    set schedule-multiple on
+   ***
  
    ##Usually don't care about these signals
    handle SIGUSR1 noprint nostop
