@@ -9,3 +9,4 @@ Fork
 * TODO:
 1. FATAL error handling
 2. YCSB benchmark
+3. Move the code from on_proc_exit in ipc.c to proc_exit ?
