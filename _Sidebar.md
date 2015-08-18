@@ -18,5 +18,12 @@
 * [Understanding Postgres](https://github.com/cmu-db/peloton/wiki/Postgres)
 * [Postgres Modifications](https://github.com/cmu-db/peloton/wiki/Postgres-Modifications)
 
+### Development Notes
+* [Fork](https://github.com/cmu-db/peloton/wiki/Notes-Fork)
+* [Execution Engine](https://github.com/cmu-db/peloton/wiki/Notes-Execution-Engine)
+* [Storage Engine](https://github.com/cmu-db/peloton/wiki/Notes-Storage-Engine)
+* [DDL](https://github.com/cmu-db/peloton/wiki/Notes-DDL)
+* [Mapping](https://github.com/cmu-db/peloton/wiki/Notes-Mapping)
+
 ### Miscellaneous
 * [FAQ] (https://github.com/cmu-db/peloton/wiki/FAQ)
