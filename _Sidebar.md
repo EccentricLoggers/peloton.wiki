@@ -23,6 +23,7 @@
 * [Execution Engine](https://github.com/cmu-db/peloton/wiki/Notes-Execution-Engine)
 * [Storage Engine](https://github.com/cmu-db/peloton/wiki/Notes-Storage-Engine)
 * [DDL](https://github.com/cmu-db/peloton/wiki/Notes-DDL)
+* [Logging](https://github.com/cmu-db/peloton/wiki/Notes-Logging)
 * [Mapping](https://github.com/cmu-db/peloton/wiki/Notes-Mapping)
 
 ### Miscellaneous
