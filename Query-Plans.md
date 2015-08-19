@@ -43,14 +43,14 @@ Below is the *oversimplified* work flow:
 
 Planning:
 
-1. targetlist:
++ Step 1. targetlist:
 ```
 --- AggRef[sum, NIL] --- AggRef[min, NIL] --- Var[c] 
        |                    |
     (a + b)               Var[b] 
 ```
 
-2. qual:
++ Step 2. qual:
 ```
 -------------------------  >  --------------------------   <
                          /   \                            /  \
@@ -58,4 +58,45 @@ Planning:
           AggRef[min,NIL]    Const[10]      Aggref[max,NIL]  Const[100]
              |                                  |
             Var[b]                            Var[b]
+```
+
++ Step 3. Scan the above two lists and identify all **AggRef(State)**s, put them in `AggState.aggs`
+```
+---- max(b) --- min(b) --- min(b) --- sum(a+b)
+```
+Note:
+
+1. Order is reversed (for no reason)
+
+2. There can be duplicates (e.g., `min(b)`)
+
++ Step 4. **Eliminate duplicates** from the above list, put them in `AggState.peragg[]` and **assign the aggno to corresponding nodes in `targetlist` and `qual`**.
+
+AggState.peragg[ ]:
+```
+---- max(b) --- min(b) --- sum(a+b)
+```
+
+targetlist:
+```
+--- AggRef[sum, 2] --- AggRef[min, 1] --- Var[c] 
+       |                    |
+    (a + b)               Var[b] 
+```
+
+qual:
+```
+-------------------------  >  --------------------------   <
+                         /   \                            /  \
+                        /     \                          /    \
+               AggRef[min,1]    Const[10]      Aggref[max,0]  Const[100]
+                  |                                  |
+                Var[b]                            Var[b]
+```
+
++ During execution, when an aggregated tuple is to be output, the aggregate values are store in `exct_aggvalues[ ]`, which is defined by `AggState.peragg[ ]`
+```
+------------------------------
+| max(b) | min(b) | sum(a+b) |
+------------------------------
 ```
