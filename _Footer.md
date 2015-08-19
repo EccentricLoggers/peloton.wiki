@@ -2,7 +2,7 @@ This wiki and the Peloton [README](https://github.com/cmu-db/peloton#readme) doc
 lot of information, please take your time and read these instructions carefully.
 
 Be sure to read the [CONTRIBUTING](https://github.com/cmu-db/peloton/blob/master/CONTRIBUTING.md)
-guidelines before reporting a new Guard issue or opening a pull request.
+guidelines before reporting a new Peloton issue or opening a pull request.
 
 If you have any questions about the Peloton usage, please send an email to peloton-dev@cs.cmu.edu.
 
