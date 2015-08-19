@@ -36,21 +36,25 @@
 Consider this query:
 
 ```sql
-Select sum(a+b), min(b), c from table GROUP BY c HAVING min(b) > 10 and max(b) < 100
+SELECT sum(a+b), min(b), c from table GROUP BY c HAVING min(b) > 10 and max(b) < 100
 ```
 
-Below is the *oversimplified* work flow:
+Below is the *oversimplified* work flow when creating an `AggState`:
 
 Planning:
 
-+ Step 1. targetlist:
++ Step 1. `targetlist` handles the `SELECT` clause:
+
+targetlist:
 ```
 --- AggRef[sum, NIL] --- AggRef[min, NIL] --- Var[c] 
        |                    |
     (a + b)               Var[b] 
 ```
 
-+ Step 2. qual:
++ Step 2. `qual` handles the `HAVING` clause:
+
+qual:
 ```
 -------------------------  >  --------------------------   <
                          /   \                            /  \
