@@ -95,8 +95,12 @@ qual:
 ```
 
 + During execution, when an aggregated tuple is to be output, the aggregate values are store in `exct_aggvalues[ ]`, which is defined by `AggState.peragg[ ]`
+
+exct_aggvalues[ ]:
 ```
 ------------------------------
 | max(b) | min(b) | sum(a+b) |
 ------------------------------
 ```
+
++ When evaluating the targetlist or the qual, if an `AggRef` is encountered, the returned value is simply extracted from `exct_aggvalues[aggno]`
