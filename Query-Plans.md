@@ -30,3 +30,32 @@
   + Perform efficient projection with `ExecProject()`, which uses a shortcut for simpleVars.
 
 35. Junk information is incomplete in `PlanState.ps_ProjInfo`.
+
+## How does Postgres handle this aggregate query?
+
+Consider this query:
+
+```sql
+Select sum(a+b), min(b), c from table GROUP BY c HAVING min(b) > 10 and max(b) < 100
+```
+
+Below is the *oversimplified* work flow:
+
+Planning:
+
+1. targetlist:
+```
+--- AggRef[sum, NIL] --- AggRef[min, NIL] --- Var[c] 
+       |                    |
+    (a + b)               Var[b] 
+```
+
+2. qual:
+```
+-------------------------  >  --------------------------   <
+                         /   \                            /  \
+                        /     \                          /    \
+          AggRef[min,NIL]    Const[10]      Aggref[max,NIL]  Const[100]
+             |                                  |
+            Var[b]                            Var[b]
+```
