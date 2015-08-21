@@ -1,4 +1,11 @@
-# Demystifying Postgres's Query Plans
+## How Postgres executes a query plan --- an overview from one million miles high
+
+As the starting point of this question, we have a **Plan tree** consisting of **Plan node**s. 
+The plan nodes carries essential constant information of a query (template).
+For example, `SELECT x FROM table WHERE y > $1`, the attribute ID `y` and the comparator `>` is constant for this query, but the value of `$1` is not.
+
+Next step, for each execution instance of the query (template), Postgres will create a **PlanState tree** consisting of **PlanState ndoe**s.
+This is done by calling `ExecInitNode()` on the **Plan tree** recursively
 
 ## What's the relation between a PlanState (tree) and a Plan (tree)?
 
