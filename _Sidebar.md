@@ -25,7 +25,7 @@
 * [DDL](https://github.com/cmu-db/peloton/wiki/Notes-DDL)
 * [Logging](https://github.com/cmu-db/peloton/wiki/Notes-Logging)
 * [Mapping](https://github.com/cmu-db/peloton/wiki/Notes-Mapping)
-* [Query Plans](https://github.com/cmu-db/peloton/wiki/Query-Plans)
+* [Demystifying Postgres](https://github.com/cmu-db/peloton/wiki/Query-Plans)
 
 ### Miscellaneous
 * [FAQ] (https://github.com/cmu-db/peloton/wiki/FAQ)
