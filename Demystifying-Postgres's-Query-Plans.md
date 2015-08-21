@@ -2,10 +2,17 @@
 
 As the starting point of this question, we have a **Plan tree** consisting of **Plan node**s. 
 The plan nodes carries essential constant information of a query (template).
-For example, `SELECT x FROM table WHERE y > $1`, the attribute ID `y` and the comparator `>` is constant for this query, but the value of `$1` is not.
+For example:
+```sql
+SELECT x FROM table WHERE y > $1
+```
+ the attribute ID `y` and the comparator `>` is constant for this query, but the value of `$1` is not.
 
 Next step, for each execution instance of the query (template), Postgres will create a **PlanState tree** consisting of **PlanState ndoe**s.
-This is done by calling `ExecInitNode()` on the **Plan tree** recursively
+This is done by calling `ExecInitNode()` on the **Plan tree** recursively.
+The two trees basically have the same shape.
+
+During executor, the root of the plan state tree is passed to `ExecProcNode()`, which returns one tuple from the underlying query per call. Each node in the tree will call `ExecProcNode()` on its children resursively.
 
 ## What's the relation between a PlanState (tree) and a Plan (tree)?
 
