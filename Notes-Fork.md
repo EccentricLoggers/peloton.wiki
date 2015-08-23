@@ -7,3 +7,6 @@ Fork
 * TODO:
 1. `StartAutovacuumWorker` in postmaster
 2. `Lock.cpp:1894` : During `LockRelationOid`
+
+* TARGET:
+lmgr proc unix-latch pgstat
