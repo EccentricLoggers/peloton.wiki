@@ -2,7 +2,8 @@ Fork
 ----
 
 * Made a lot of hash tables and other variables `thread_local`
-* Backend tid is no longer pid, it is a thread id [`postmaster.c`](https://github.com/cmu-db/peloton/blob/d19e0fff1ae45cfd08c4e98e101f12949e3d3334/src/postgres/backend/postmaster/postmaster.cpp#L5139)
+* Backend tid is no longer pid, it is a thread id [`postmaster.c`]
 
 * TODO:
 1. `StartAutovacuumWorker` in postmaster
+2. `Lock.cpp:1894` : During `LockRelationOid`
