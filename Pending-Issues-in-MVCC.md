@@ -6,6 +6,7 @@ Since we now treat an UPDATE simply as DELETE+INSERT, the inserted new version i
 
 IndexScan seems not to have this issue because it retrieves all qualified tuples upfront.
 
+*Note: you will probably fail to produce this issue with a small test case. It is because the new versions are inserted into the same tile as which the `UpdateExecutor` is processing. These newly-inserted tuples are not visible because the visibility information is constructed earlier (by SeqScan).*
 
 ### Can't guarantee serializability with unique index
 
