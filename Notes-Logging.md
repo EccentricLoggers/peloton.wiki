@@ -2,7 +2,7 @@
 
 ### Standby
 
--- Bootstrap --
+-- Bootstrap
 
 ### Recovery
 
