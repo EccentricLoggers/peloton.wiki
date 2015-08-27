@@ -1,11 +1,24 @@
 # Transition Diagram :
 
-1. Standby
-2. Start
-3. Recovery (Optional)
-4. Ongoing
-5. Terminate
-6. Sleep
+### Standby - Create frontend logger 
+
+-- Bootstrap --
+
+### Start Recovery
+
+-- Recovery (Optional)
+
+### Logging
+
+-- Collect data and flush
+
+### Terminate
+
+-- Collect any remaining data and flush
+
+### Sleep
+
+-- Disconnect backend loggers and frontend logger from manager
 
 # TODO list
 
