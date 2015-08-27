@@ -26,7 +26,7 @@
 * [Logging](https://github.com/cmu-db/peloton/wiki/Notes-Logging)
 * [Mapping](https://github.com/cmu-db/peloton/wiki/Notes-Mapping)
 * [Visibility](https://github.com/cmu-db/peloton/wiki/Notes-Visibility)
-* [Demystifying Postgres](https://github.com/cmu-db/peloton/wiki/Demystifying-Postgres's-Query-Plans)
+* [Query Plans](https://github.com/cmu-db/peloton/wiki/Demystifying-Postgres's-Query-Plans)
 
 ### Miscellaneous
 * [FAQ] (https://github.com/cmu-db/peloton/wiki/FAQ)
