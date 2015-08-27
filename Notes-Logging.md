@@ -1,10 +1,10 @@
 # Transition Diagram :
 
-### Standby - Create frontend logger 
+### Standby
 
 -- Bootstrap --
 
-### Start Recovery
+### Recovery
 
 -- Recovery (Optional)
 
