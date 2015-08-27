@@ -8,6 +8,8 @@ IndexScan seems not to have this issue because it retrieves all qualified tuples
 
 *Note: you will probably fail to produce this issue with a small test case. It is because the new versions are inserted into the same tile as which the `UpdateExecutor` is processing. These newly-inserted tuples are not visible because the visibility information is constructed earlier (by SeqScan).*
 
+*Viable solution: let SeqScan determine the last tile group and last tuple during initialization. So it will never set visible tuples past this point. However, this solution relies on the assumption that inserted tuples are only appended at the end.*
+
 ### Can't guarantee serializability with unique index
 
 Now we use a **multi-map** even for a primary key/unique index, in order to keep track of all tuples having that key at some point of time in history. When we try to insert a new entry in the index, we first traverse the existing entries and check if there's any visible one. If no, then we insert a new one. However, the above steps are **not** put in a critical section. A concurrent insert might happen between your checking visibility and blind insert.
