@@ -1,28 +1,18 @@
 # Transition Diagram :
 
-### Standby
+1. **Standby** -- Bootstrap
+2. **Recovery** -- Optional
+3. **Logging** -- Collect data and flush
+4. **Terminate** -- Collect any remaining data and flush
+5. **Sleep** -- Disconnect backend loggers and frontend logger from manager
 
--- Bootstrap
+# Design
 
-### Recovery
+Peloton logging - 
++ Don't need a separate checkpoint
++ Lightweight logging for insert, update
 
--- Recovery (Optional)
 
-### Logging
-
--- Collect data and flush
-
-### Terminate
-
--- Collect any remaining data and flush
-
-### Sleep
-
--- Disconnect backend loggers and frontend logger from manager
-
-# TODO list
-
--logger hierarchy
 
 
 
