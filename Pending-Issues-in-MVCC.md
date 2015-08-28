@@ -12,4 +12,6 @@ IndexScan seems not to have this issue because it retrieves all qualified tuples
 
 ### Can't guarantee serializability with unique index
 
-Now we use a **multi-map** even for a primary key/unique index, in order to keep track of all tuples having that key at some point of time in history. When we try to insert a new entry in the index, we first traverse the existing entries and check if there's any visible one. If no, then we insert a new one. However, the above steps are **not** put in a critical section. A concurrent insert might happen between your checking visibility and blind insert.
+Now we use a **multi-map** even for a primary key/unique index, in order to keep track of all tuples having that key at some point of time in history. When we try to insert a new entry in the index, we first traverse the existing entries and check if there's any visible one (to the current txn). If no, then we insert a new one. However, the above steps are **not** put in a critical section. A concurrent insert might happen between your checking visibility and blind insert.
+
+In fact, even if we put the checking and inserting in a critical section, it is still incorrect. Because a dirty insert done by another concurrent txn is **invisible** to the current txn, so the txn will see itself eligible to insert one. To address this, we may have to lock that index entry until a transaction is finished, which sounds very undesirable.
