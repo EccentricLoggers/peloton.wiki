@@ -37,8 +37,8 @@ During executor, the root of the plan state tree is passed to `ExecProcNode()`, 
 
 20. `PlanState.targetlist` is used to:
   + Mark **junk attributes**.
-  + Initialize each planstate's output tuple descriptor --- with junk attributes.
-  + Initialize the whole query's output tuple descriptor --- from its root node's `PlanState.targetlist` --- with junk attributes **removed**.
+  + Initialize each planstate's output tuple descriptor --- with junk attributes. See `ExecAssignResultTypeFromTL()`.
+  + Initialize the whole query's output tuple descriptor --- from its root node's `PlanState.targetlist` --- with junk attributes **removed**. See `ExecCleanTypeFromTL()`.
 
 30. `PlanState.ps_ProjInfo` is used to:
   + Perform efficient projection with `ExecProject()`, which uses a shortcut for simpleVars.
