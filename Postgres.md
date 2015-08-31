@@ -19,7 +19,17 @@
 * https://wiki.postgresql.org/wiki/Developer_FAQ
 
 ### Understanding Source Code - Good Starting Point
-* exec_simple_query: src/backend/tcop/postgres.c L883 : static void exec_simple_query(const char *query_string)
+
+Function Name : File Name : Line # : Description
+
+* `exec_simple_query`: `src/backend/tcop/postgres.c` L883
+  Example of entire query execution
+
+* `standard_ExecutorRun`: `src/backend/executor/execMain.c` L303
+  DML/Executor hand-off
+
+* `ProcessUtility`: `src/backend/tcop/utility.c` L325
+  DDL/Utility hand-off
 
 ### Useful Links
 * [A Tour of PostgreSQL Internals] (http://www.postgresql.org/files/developer/tour.pdf)
