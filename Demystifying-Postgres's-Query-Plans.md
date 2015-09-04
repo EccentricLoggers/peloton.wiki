@@ -8,7 +8,7 @@ SELECT x FROM table WHERE y > $1
 ```
  the attribute ID `y` and the comparator `>` is constant for this query, but the value of `$1` is not.
 
-Next step, for each execution instance of the query (template), Postgres will create a **PlanState tree** consisting of **PlanState ndoe**s.
+Next step, for each execution instance of the query (template), Postgres will create a **PlanState tree** consisting of **PlanState node**s.
 This is done by calling `ExecInitNode()` on the **Plan tree** recursively.
 The two trees basically have the same shape.
 
