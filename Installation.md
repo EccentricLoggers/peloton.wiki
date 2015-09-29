@@ -32,6 +32,6 @@ sudo make -j4 install
 ### Update paths
 
 ```
-export PATH=$PATH:/usr/local/peloton/bin  
+export PATH=/usr/local/peloton/bin:$PATH
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 ```
