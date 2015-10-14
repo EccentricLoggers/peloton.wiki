@@ -57,7 +57,7 @@ The following steps will configure Eclipse to use the default formatting specifi
 
 The following will configure Peloton to accept remote access.
 
-1. Add a new rule to $DB_DIR/pg_hba.conf to allow remote connection from certain hosts, ex:
+1. Add a new rule to `$DB_DIR/pg_hba.conf` to allow remote connection from certain hosts, ex:
 
    `host all all 192.168.0.0/24 trust`
 
