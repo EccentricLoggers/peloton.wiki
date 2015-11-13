@@ -24,6 +24,7 @@
 * [Storage Engine](https://github.com/cmu-db/peloton/wiki/Notes-Storage-Engine)
 * [DDL](https://github.com/cmu-db/peloton/wiki/Notes-DDL)
 * [Logging](https://github.com/cmu-db/peloton/wiki/Notes-Logging)
+* [Caching](https://github.com/cmu-db/peloton/wiki/Caching)
 * [Mapping](https://github.com/cmu-db/peloton/wiki/Notes-Mapping)
 * [Visibility](https://github.com/cmu-db/peloton/wiki/Notes-Visibility)
 * [Query Plans](https://github.com/cmu-db/peloton/wiki/Demystifying-Postgres's-Query-Plans)
