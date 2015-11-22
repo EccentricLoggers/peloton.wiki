@@ -1,15 +1,20 @@
 ### Ubuntu Quick Setup
 
+[Package list](https://github.com/cmu-db/peloton/blob/master/scripts/vagrant/packages.sh)
+
 ```
 sudo apt-get install g++ pkg-config libtool libtbb-dev libjson-spirit-dev \
 libreadline-dev libmm-dev libdw-dev libssl-dev
 ```
 
-### OS X Quick Setup
-
+### Vagrant Setup
+    
 ```
-brew install automake tbb json_spirit
-``` 
+# once
+$ vagrant up
+[...]
+$ vagrant ssh
+```
 
 ### Clone Repository
 
