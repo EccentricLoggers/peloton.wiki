@@ -1,42 +1,51 @@
-### Ubuntu Quick Setup
+## Ubuntu Quick Setup
 
-[Package list](https://github.com/cmu-db/peloton/blob/master/scripts/vagrant/packages.sh)
+1. Install the packages in this [Package list](https://github.com/cmu-db/peloton/blob/master/scripts/vagrant/packages.sh)
 
-```
-sudo apt-get install g++ pkg-config libtool libtbb-dev libjson-spirit-dev \
-libreadline-dev libmm-dev libdw-dev libssl-dev
-```
+2. Then, go to the [Build Peloton](https://github.com/cmu-db/peloton/wiki/Installation/_edit#build-peloton) step.
 
-### Vagrant Setup
-    
-```
-# once
-$ vagrant up
-[...]
-$ vagrant ssh
-```
+## OSX Quick Setup
 
-### Clone Repository
+1. Install Virtualbox and Vagrant if needed.
+>[Virtualbox Download](https://www.virtualbox.org/wiki/Downloads)
+>[Vagrant Download](https://www.vagrantup.com/downloads.html)
+>[Tutorial](http://coolestguidesontheplanet.com/getting-started-vagrant-os-osx-10-9-mavericks)
 
-```
-git clone https://github.com/cmu-db/peloton.git
-```
+2. Copy over the Peloton Vagrant file to the location where you would like to setup Vagrant.
+>[Peloton Vagrant File](https://github.com/cmu-db/peloton/blob/master/scripts/vagrant/Vagrantfile)
 
-### Build Peloton
+3. Boot the vagrant box
+>```
+>vagrant up
+>```
 
-```  
-./bootstrap  
+4. Connect to the vagrant box
+>```
+>vagrant ssh
+>```
+5. Now, go to the [Build Peloton](https://github.com/cmu-db/peloton/wiki/Installation/_edit#build-peloton) step.
 
-cd build
-../configure  
+## Build Peloton
 
-make -j4  
-sudo make -j4 install
-```
+1. Run bootstrap 
+>```  
+>./bootstrap  
+>```
 
-### Update paths
+2. Go the build directory and run configure
+>```
+>cd build
+>../configure  
+>```
 
-```
-export PATH=/usr/local/peloton/bin:$PATH
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
-```
+3. Build and install Peloton
+>```
+>make -j4  
+>sudo make -j4 install
+>```
+
+4. Update paths
+>```
+>export PATH=/usr/local/peloton/bin:$PATH
+>export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
+>```
