@@ -51,7 +51,8 @@ Valgrind is useful to find memory problems in Peloton.
     --trace-children=yes --track-origins=yes --read-var-info=yes \
     peloton -D REST_OF_ARGS
 
-
+        ## Callgrind
+        valgrind --tool=callgrind --trace-children=yes ./src/peloton -D data &> /dev/null &
 
 ###  Profiling with Perf
 
