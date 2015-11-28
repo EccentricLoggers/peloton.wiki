@@ -1,4 +1,4 @@
-### Starting Peloton under GDB
+### GDB
 
 Debugging multi-process applications like PostgreSQL has historically been very painful with GDB. Thankfully with recent 7.x releases, this has been improved greatly by "inferiors" (GDB's term for multiple debugged processes).
 
@@ -38,9 +38,8 @@ NB! This is still quite fragile, so don't expect to be able to do this in produc
 
 	## To switch to another process  
 	run inferior NUM
-                                                                                                                                                                                                                                                       
-
-### Debugging with Valgrind
+                                                                                                                          
+### Valgrind
 
 Valgrind is useful to find memory problems in Peloton.  
 
