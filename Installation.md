@@ -6,13 +6,17 @@
 
 ## OSX Quick Setup
 
-1. Install Virtualbox and Vagrant if needed.
->[Virtualbox Download](https://www.virtualbox.org/wiki/Downloads)
->[Vagrant Download](https://www.vagrantup.com/downloads.html)
->[Tutorial](http://coolestguidesontheplanet.com/getting-started-vagrant-os-osx-10-9-mavericks)
+1. Install Virtualbox and Vagrant (if needed).
+
+       [Virtualbox Download](https://www.virtualbox.org/wiki/Downloads)  
+       [Vagrant Download](https://www.vagrantup.com/downloads.html)  
+       [Vagrant Tutorial](http://coolestguidesontheplanet.com/getting-started-vagrant-os-osx-10-9-mavericks)
 
 2. Copy over the Peloton Vagrant file to the location where you would like to setup Vagrant.
->[Peloton Vagrant File](https://github.com/cmu-db/peloton/blob/master/scripts/vagrant/Vagrantfile)
+>```
+>cd ~/git/
+>wget https://github.com/cmu-db/peloton/blob/master/scripts/vagrant/Vagrantfile
+>```   
 
 3. Boot the vagrant box
 >```
