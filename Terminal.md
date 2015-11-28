@@ -22,5 +22,5 @@
 
 ## More info on the terminal
 
-    [PSQL manual](http://www.postgresql.org/docs/9.5/static/app-psql.html)
-    [PSQL common usage](http://postgresguide.com/utilities/psql.html)
+[PSQL manual](http://www.postgresql.org/docs/9.5/static/app-psql.html)  
+[PSQL common usage](http://postgresguide.com/utilities/psql.html)
