@@ -3,7 +3,6 @@
 
 ### Installation
 * [Installation] (https://github.com/cmu-db/peloton/wiki/Installation)
-* [Dependencies] (https://github.com/cmu-db/peloton/wiki/Dependencies)
 * [Check out the terminal] (https://github.com/cmu-db/peloton/wiki/Terminal)
 * [FAQ] (https://github.com/cmu-db/peloton/wiki/FAQ)
 
