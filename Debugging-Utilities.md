@@ -1,45 +1,5 @@
-### GDB
 
-Debugging multi-process applications like PostgreSQL has historically been very painful with GDB. Thankfully with recent 7.x releases, this has been improved greatly by "inferiors" (GDB's term for multiple debugged processes).
-
-NB! This is still quite fragile, so don't expect to be able to do this in production.
-
-
-	## Stop server  
-	pg_ctl -D /path/to/data stop -m fast
-
-	## Launch postgres via gdb  
-	gdb --args peloton -D /path/to/data
-   
-
-   Now, in the GDB shell, use these commands to set up an environment:
-
-	## We have scroll bars in the year 2015!  
-	set pagination off
-
-	## Attach to both parent and child on fork  
-	set detach-on-fork off
-
-	## Stop/resume all processes  
-	set schedule-multiple on
- 
-	## Usually don't care about these signals  
-	handle SIGUSR1 noprint nostop
-	handle SIGUSR2 noprint nostop
- 
-	## Ugly hack so we don't break on process exit  
-	python gdb.events.exited.connect(lambda x: [gdb.execute('inferior 1'), gdb.post_event(lambda: gdb.execute('continue'))])
- 
-	## Phew! Run it  
-	run
-
-	## To get a list of processes  
-	run info inferior
-
-	## To switch to another process  
-	run inferior NUM
-                                                                                                                          
-### Valgrind
+                                                                                                                         ### Valgrind
 
 Valgrind is useful to find memory problems in Peloton.  
 
@@ -111,26 +71,3 @@ Reports are saved by default in $HOME/perf.data. Old reports are renamed as $HOM
 	strace -o trace.client -f -t psql postgres
 
 The first flag is `-f`, which tells strace to follow the forked processes. The `-o` flag sends all the output to a file. We can also use the `-ff` flag, that sends the output corresponding to each forked process to a separate file. Very handy, that. Finally, we add a `-t` flag, which prepends each line with a timestamp.
-
-
-### Miscellaneous Commands
-
-	## List the peloton processes
-	pgrep "peloton" | xargs ps fp
-	
-	## Kill all the peloton processes
-	pkill -9 peloton
-	
-	## List all the files ending with .cpp extension
-	find . -name "*.cpp" -exec ls {} \;
-	
-	## Replace all foo with bar
-	find . -name "*.cpp" -exec sed -i 's/foo/bar/' {} \;
-	
-Also, take a look at the shell script `run.sh` in `/scripts/oltpbenchmark`
-
-
-### Useful Links
-* [Starting Postgres under GDB] (https://wiki.postgresql.org/wiki/Getting_a_stack_trace_of_a_running_PostgreSQL_backend_on_Linux/BSD#Starting_Postgres_under_GDB)
-* [Tips and tricks from an open-source developer] (http://michael.otacoo.com/manuals/postgresql/)
-* [Compilation of useful links] (https://github.com/ty4z2008/Qix/blob/master/pg.md)
