@@ -28,7 +28,7 @@
 * [Mapping](https://github.com/cmu-db/peloton/wiki/Notes-Mapping)
 * [Visibility](https://github.com/cmu-db/peloton/wiki/Notes-Visibility)
 * [Query Plans](https://github.com/cmu-db/peloton/wiki/Demystifying-Postgres's-Query-Plans)
-* [Pending MVCC Issues](https://github.com/cmu-db/peloton/wiki/Pending-Issues-in-MVCC)
+* [MVCC](https://github.com/cmu-db/peloton/wiki/Pending-Issues-in-MVCC)
 * [Expression System](https://github.com/cmu-db/peloton/wiki/Understanding-Postgres-Expression-System)
 
 ### Miscellaneous
