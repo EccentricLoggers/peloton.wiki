@@ -4,7 +4,8 @@
 ### Installation
 * [Installation] (https://github.com/cmu-db/peloton/wiki/Installation)
 * [Dependencies] (https://github.com/cmu-db/peloton/wiki/Dependencies)
-* [Try out Terminal] (https://github.com/cmu-db/peloton/wiki/Terminal)
+* [Check out the terminal] (https://github.com/cmu-db/peloton/wiki/Terminal)
+* [FAQ] (https://github.com/cmu-db/peloton/wiki/FAQ)
 
 ### Development
 * [Environment Setup](https://github.com/cmu-db/peloton/wiki/Environment-Setup)
@@ -30,6 +31,3 @@
 * [Query Plans](https://github.com/cmu-db/peloton/wiki/Demystifying-Postgres's-Query-Plans)
 * [MVCC](https://github.com/cmu-db/peloton/wiki/Pending-Issues-in-MVCC)
 * [Expression System](https://github.com/cmu-db/peloton/wiki/Understanding-Postgres-Expression-System)
-
-### Miscellaneous
-* [FAQ] (https://github.com/cmu-db/peloton/wiki/FAQ)
