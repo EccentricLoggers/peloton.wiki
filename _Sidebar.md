@@ -11,8 +11,10 @@
 * [Testing] (https://github.com/cmu-db/peloton/wiki/Testing)
 * [OLTP Benchmark] (https://github.com/cmu-db/peloton/wiki/OLTPBenchmark)
 * [GDB] (https://github.com/cmu-db/peloton/wiki/GDB)
+* [Valgrind] (https://github.com/cmu-db/peloton/wiki/Valgrind)
+* [Perf] (https://github.com/cmu-db/peloton/wiki/Perf)
+* [Strace] (https://github.com/cmu-db/peloton/wiki/Strace)
 * [Commands](https://github.com/cmu-db/peloton/wiki/Commands)
-* [Development] (https://github.com/cmu-db/peloton/wiki/Development)
 * [Adding Test Cases] (https://github.com/cmu-db/peloton/wiki/Test-Cases)
 * [Formatting] (https://github.com/cmu-db/peloton/wiki/Formatting)
 
