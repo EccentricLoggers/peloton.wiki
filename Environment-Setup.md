@@ -7,7 +7,7 @@
 
 ### Environment Setup
 
-We use `Eclipse` for development. The following instructions assume that you have installed [EGit plug-in](https://www.eclipse.org/egit/?gclid) that enables Eclipse to work with Git repositories.
+We use `Eclipse` for development. First, install the [EGit plug-in](https://www.eclipse.org/egit/?gclid) that enables Eclipse to work with Git repositories.
 
 1.  Create a new workspace for Eclipse (if necessary).
 
