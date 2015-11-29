@@ -4,7 +4,7 @@
 ./bootstrap
 
 cd build  
-../configure CXXFLAGS="-g -ggdb" --enable-debug  
+../configure --enable-debug  
 
 make -j4  
 sudo make -j4 install
