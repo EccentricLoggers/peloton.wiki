@@ -17,6 +17,7 @@
 * [Commands](https://github.com/cmu-db/peloton/wiki/Commands)
 * [Adding Test Cases] (https://github.com/cmu-db/peloton/wiki/Test-Cases)
 * [Formatting] (https://github.com/cmu-db/peloton/wiki/Formatting)
+* [Remote Access] (https://github.com/cmu-db/peloton/wiki/Remote-Access)
 
 ### Documentation
 * [Understanding Postgres](https://github.com/cmu-db/peloton/wiki/Postgres)
