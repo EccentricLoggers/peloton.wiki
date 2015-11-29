@@ -1,5 +1,7 @@
 ### Recommended Tools
  
+These tools are installed by the `Vagrantfile`.
+
  * eclipse-4.4 [Eclipse Luna](http://difusal.blogspot.com/2014/07/how-to-install-eclipse-luna-44-on-ubuntu.html)
  * tmux [Terminal Multiplexer](https://tmux.github.io/)
  * zsh  [Z Shell](http://www.zsh.org/)
