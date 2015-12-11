@@ -1,3 +1,10 @@
+# Target
+
++ Separate checkpoint is not required for recovery.
++ Lightweight logging for insert, update. Lower logging overhead when execute transactions.
++ When recovery, only redo the log item with "committing" status. Other consistent items are discarded.
++ Minimize log file size.
+
 # Logging Module Design
 
 ![Logging dataflow](https://github.com/cmu-db/peloton/wiki/images/logging_dataflow.png)
@@ -23,12 +30,7 @@ The frontend logger is a global singleton instance. Logging manager ensures all 
 
 ![Logging states](https://github.com/cmu-db/peloton/wiki/images/logging_sm.png)
 
-# Peloton Logging Protocol
-
-+ Separate checkpoint is not required for recovery.
-+ Lightweight logging for insert, update. Lower logging overhead when execute transactions.
-+ When recovery, only redo the log item with "committing" status. Other consistent items are discarded.
-+ Minimize log file size.
+# Peloton Logging Protocol Specific
 
 ## No tuple data in the log file
 
@@ -95,8 +97,6 @@ writing_logfile: execute transaction and write logs.
 recovery: turn off logging and write more dummy records. Then reset database and recovery.
 
 ### Test options
-
-Command line options :  hyadapt <options> 
 
    -h --help              :  Print help message 
 
