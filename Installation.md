@@ -15,7 +15,7 @@
 2. Copy over the Peloton Vagrant file to the location where you would like to setup Vagrant.
 >```
 >cd ~/git/
->wget https://github.com/cmu-db/peloton/blob/master/scripts/vagrant/Vagrantfile
+>wget https://raw.githubusercontent.com/cmu-db/peloton/master/scripts/vagrant/Vagrantfile
 >```   
 
 3. Boot the vagrant box
@@ -27,7 +27,7 @@
 >```
 >vagrant ssh
 >```
-5. Now, go to the [Build Peloton](https://github.com/cmu-db/peloton/wiki/Installation/_edit#build-peloton) step.
+5. Now, go to the [Build Peloton](https://github.com/cmu-db/peloton/wiki/Installation/#build-peloton) step.
 
 ## Build Peloton
 
