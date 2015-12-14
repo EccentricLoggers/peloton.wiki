@@ -1,6 +1,8 @@
 ## Setup
 
-We use `Eclipse` for development. First, install the [EGit plug-in](https://www.eclipse.org/egit/?gclid) that enables Eclipse to work with Git repositories.
+We use `Eclipse` for development. In particular, we recommend using `eclipse-4.4` (Eclipse Luna). Here's a [blog post](http://difusal.blogspot.com/2014/07/how-to-install-eclipse-luna-44-on-ubuntu.html) on installing it on Ubuntu.
+
+Install the [EGit plug-in](https://www.eclipse.org/egit/?gclid) that enables Eclipse to work with Git repositories.
 
 1.  Create a new workspace for Eclipse (if necessary).
 2.  Select `File -> Import -> Git -> Projects` from Git.
