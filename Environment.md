@@ -14,16 +14,16 @@ We are developing Peloton in `C++`. In particular, we are following the `C++11` 
 
 Here's a list of useful references : 
 
-1. [CPP Reference](http://en.cppreference.com/w/cpp) is an online reference of the powerful `Standard Template Library` (STL).
-2. [C++ FAQ](https://isocpp.org/faq) covers a lots of topics.
+* [CPP Reference](http://en.cppreference.com/w/cpp) is an online reference of the powerful `Standard Template Library` (STL).
+* [C++ FAQ](https://isocpp.org/faq) covers a lots of topics.
 
 Here's a list of C++11 features that you might want to make use of:
 
-1. `auto` type inference
-2. Range-based `for` loops
-3. Smart pointers, in particular `unique_ptr`.
-4. STL data structures, such as `unordered_set`, `unordered_map`, etc.
-5. Threads, deleted member functions, lambdas, etc.
+* `auto` type inference
+* Range-based `for` loops
+* Smart pointers, in particular `unique_ptr`.
+* STL data structures, such as `unordered_set`, `unordered_map`, etc.
+* Threads, deleted member functions, lambdas, etc.
 
 ## Comments, Formatting, and Libraries
 
@@ -42,7 +42,7 @@ In general, the `src` directory contains all the production code, the `test` dir
 
 ## Source Code Management
 
-We exclusively use `git` for source code management, and `github` for collaboration. Here's a simple [guide](rogerdudler.github.io/git-guide/) for using it. If you have never used a tool like git, I am sure that you will soon wonder how you managed to live without it. In case you want to learn more, here's a free [book](http://git-scm.com/book).
+We exclusively use `git` for source code management, and `github` for collaboration. Here's a simple [guide](https://rogerdudler.github.io/git-guide/) for using it. If you have never used a tool like git, I am sure that you will soon wonder how you managed to live without it. In case you want to learn more, here's a free [book](http://git-scm.com/book).
 
 Please update or add a `.gitignore` file to exclude unwanted files (e.g. the build directory with binary files, backup/temporary files of your editor/IDE, large files containing test data, etc.) from the repository.
 
@@ -56,14 +56,14 @@ In case you are curious about `autotools`, here's a short [tutorial](https://www
 
 ## Compiler
 
-GCC's g++ is popular and proven, while LLVM's clang++ is also a great, free C++ compiler and a promising challenger to g++ (especially its comprehensible error and warning messages are compelling). For both, I recommend the latest version, in particular because C++11 support is constantly being improved.
+We use the `g++` compiler, which is part of the GNU compiler collection. [Here's](https://gcc.gnu.org/projects/cxx0x.html) more information on the status of C++11 support in GCC. In particular, we suggest g++ compilers with version higher than [4.7](https://gcc.gnu.org/gcc-4.7/cxx0x_status.html). Here's a list of useful compiler flags:
 
-Useful compiler flags:
-
-    -std=c++11/-std=c++0x: Enable (experimental) C++11 (C++0x) support
-    -g: Denerate debug symbols
-    -O0: Disable optimizations to allow for more reliable debugging (update: use -Og, if supported by your compiler). Use -O3 when running bechmarks.
-    -Wall (GCC) and resp. -Weverything (Clang): Generate helpful warnings. Do not ignore them! In fact, force yourself to deal with warnings by turning them into errors with -Werror.
+* `-std=c++11`: Enables C++11 support
+* `-g`: Produces debugging information in the OS's native format.
+* `-ggdb`: Produces debugging information specifically intended for gdb.
+* `-O0`: Optimize option that reduces compilation time and makes debugging more reliable.
+* `-O3`: Increases both the compilation time and the performance of the generated code. Use this when running benchmarks.
+* `-Wall`: Generate helpful warnings. Do not ignore them! In fact, force yourself to deal with warnings by handling them as errors with the `-Werror` compiler flag.
 
 ## Debugging Tools
 
