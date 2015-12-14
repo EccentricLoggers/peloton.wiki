@@ -1,6 +1,6 @@
-### Prologue 
+## Prologue 
 
-This page contains information that is intended to help start hacking on Peloton. It covers a wide set of topics related to software development, like development environment, debugging, version control etc. We are only attempting to provide biased suggestions that we think are invaluable for low-level software development. Feel free to deviate from them in case you are comfortable with other tools that solve similar problems.
+This page contains information that is intended to help start hacking on Peloton. It covers a wide set of topics related to software development, like development environment, debugging, version control etc. We are only attempting to provide biased suggestions that we think are invaluable for low-level software development. Feel free to deviate from them in case you are comfortable with other tools that solve similar problems. Special thanks to `Florian Funke`. This guide is heavily inspired by a similar one written by him.
 
 ## Operating System
 
@@ -10,14 +10,30 @@ In case you are a `Mac OS` or `Windows` user, we encourage you to consider using
 
 ## Language
 
-We are developing Peloton in `C++`. In particular, we are following the `C++11` standard. [Here's](http://en.cppreference.com/w/) a succinct reference for the language. C++ provides a lot of leeway in DBMS development compared to other high-level languages. It has several features that can simplify your life.
+We are developing Peloton in `C++`. In particular, we are following the `C++11` standard. C++ provides a lot of leeway in DBMS development compared to other high-level languages. For instance, it supports both manual and automated memory management, varied styles of programming, stronger type checking, different kinds of polymorphism etc. 
+
+Here's a list of useful references : 
+
+1. [CPP Reference](http://en.cppreference.com/w/cpp) is an online reference of the powerful `Standard Template Library` (STL).
+2. [C++ FAQ](https://isocpp.org/faq) covers a lots of topics.
+
+Here's a list of C++11 features that you might want to make use of:
+
+1. `auto` type inference
+2. Range-based `for` loops
+3. Smart pointers, in particular `unique_ptr`.
+4. STL data structures, such as `unordered_set`, `unordered_map`, etc.
+5. Threads, deleted member functions, lambdas, etc.
+
+Please refrain from using any libraries other than the `STL` (and `googletest` for unit testing) without contacting me. Finally, here are some general guidelines :
+
+Please **comment** your code. Comment all the class definitions, non-trivial member functions and variables, and steps in your algorithms. 
 
 These tools are installed by the `Vagrantfile`.
 
  * eclipse-4.4 [Eclipse Luna](http://difusal.blogspot.com/2014/07/how-to-install-eclipse-luna-44-on-ubuntu.html)
  * tmux [Terminal Multiplexer](https://tmux.github.io/)
  * zsh  [Z Shell](http://www.zsh.org/)
-
 
 ### Environment Setup
 
