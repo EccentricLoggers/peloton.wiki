@@ -6,17 +6,35 @@ This page describes the high level architecture of Peloton. As Peloton's fronten
 
 ## Life Cycle of a Query
 
-A nice way to get familiar with Peloton's architecture is to track down the life cycle of a query, and see how a it is parsed, planned, and executed. Look at the architecture diagram below.
+A nice way to get familiar with Peloton's architecture is to track down the life cycle of a query, and see how a it gets executed. A high-level architecture diagram of Peloton is given below.
 
-![Architecture FlowChart](https://www.postgresql.org/media/img/developer/backend/flow.gif)
+<img src="https://www.postgresql.org/media/img/developer/backend/flow.gif" width="350">
 
 Peloton has a multi-threaded architecture. There is a `postmaster` module that takes care of the server startup/termination. When a connection request arrives, it starts off a `backend` (also referred to as `postgres backend`) thread, and hands off the connection to the `backend`. 
 
-Peloton can handle user's queries given either through the `psql` interactive command-line interface, which has the same API as the one in Postgres, or given through a programming language middleware API, such as the Java-oriented `JDBC`. A client connection can be, for instance, a `psql` session or a `JDBC` session.
+Peloton can handle user's queries given either through the `psql` interactive command-line interface, which has the same API as the one in Postgres, or given through a programming language middleware API, such as the Java-oriented `JDBC`. A client connection can be, for instance, a `psql` session or a `JDBC` session. After receiving the query, the `backend` thread parses it, performs query rewriting, and query planning. Finally, it emits a `plan tree` comprising of Postgres plan nodes. 
 
-After receiving the query, the `backend` thread parses it, performs query rewriting, and query planning. Finally, it emits a `plan tree` comprising of Postgres plan nodes. More information on this can be found [http://www.postgresql.org/docs/current/static/query-path.html](here).
+## PostgreSQL Query Processing
 
-A query can be further classified into DDL queries and DML queries. The two categories of queries have two different processing paths both in PostgreSQL and in Peloton. In PostgerSQL's architecture, there are four steps for the execution of a DML query. `ExecutorStart()` does some initializations that would initialize Postgres plan node tree into Postgres plan state tree. `ExecutorRun()` invokes the actual execution of the plan state tree. `ExecutorFinish()` and `ExecutorEnd()` clear up the query but are not interesting to us. Peloton takes over the execution path at the time when queries reach `ExecutorRun()` without invoking any Postgres executors. A good code entry point for this part is `sec/postgres/backend/executor/execMain.cpp`. DDL queries would be taken over by Peloton at `ProcessUtility` function in `src/posgres/backend/tcop/utility.cpp`.
+Here's some more information on the stages a query has to pass in order to obtain a result (quoted verbatim from the Postgres manual):
+
+1. A connection from an application program to the PostgreSQL server has to be established. The application program transmits a query to the server and waits to receive the results sent back by the server.
+
+2. The `parser` stage checks the query transmitted by the application program for correct syntax and creates a `query tree`.
+
+3. The `rewrite` system takes the `query tree` created by the parser stage and looks for any rules (stored in the system catalogs) to apply to the query tree. It performs the transformations given in the rule bodies. One application of the rewrite system is in the realization of views. Whenever a query against a view (i.e., a virtual table) is made, the rewrite system rewrites the user's query to a query that accesses the base tables given in the view definition instead.
+
+4. The `planner/optimizer` takes the (rewritten) query tree and creates a `query plan` that will be the input to the executor. It does so by first creating all possible paths leading to the same result. For example if there is an index on a relation to be scanned, there are two paths for the scan. One possibility is a simple sequential scan and the other possibility is to use the index. Next the cost for the execution of each path is estimated and the cheapest path is chosen. The cheapest path is expanded into a complete plan that the executor can use.
+
+5. The `executor` recursively steps through the `plan tree` and retrieves rows in the way represented by the plan. The executor makes use of the storage system while scanning relations, performs sorts and joins, evaluates qualifications and finally hands back the `rows` derived.
+
+More information on the Postgres side of things can be found in the [manual](http://www.postgresql.org/docs/current/static/overview.html).
+
+## Peloton Query Processing
+
+We intercept the generated `plan trees` generated by the Postgres `planner` and use our own `executor` module. Now, we will get into the specifics within our side of things.
+
+Queries are classified into DDL queries and DML queries. The two categories of queries have two different processing paths both in PostgreSQL and in Peloton. In PostgerSQL's architecture, there are four steps for the execution of a DML query. `ExecutorStart()` does some initializations that would initialize Postgres plan node tree into Postgres plan state tree. `ExecutorRun()` invokes the actual execution of the plan state tree. `ExecutorFinish()` and `ExecutorEnd()` clear up the query but are not interesting to us. Peloton takes over the execution path at the time when queries reach `ExecutorRun()` without invoking any Postgres executors. A good code entry point for this part is `sec/postgres/backend/executor/execMain.cpp`. DDL queries would be taken over by Peloton at `ProcessUtility` function in `src/posgres/backend/tcop/utility.cpp`.
 
 However, Peloton cannot execute Postgres plan state tree directly as Peloton executors can only understand Peloton query plan node. The Postgres query plan trees would be transformed to Peloton query plan trees before they can be executed. We call this process `Plan Mapping`, which will be talked about in detail in the next section. After plan mapping, Peloton executes the plan tree recursively. The results of execution would be Peloton tuples, which would be transformed into Postgres tuples and sent back to user.
 
