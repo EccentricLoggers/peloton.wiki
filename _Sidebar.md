@@ -10,14 +10,17 @@
 * [Environment](https://github.com/cmu-db/peloton/wiki/Environment)
 * [Testing] (https://github.com/cmu-db/peloton/wiki/Testing)
 * [OLTP Benchmark] (https://github.com/cmu-db/peloton/wiki/OLTPBenchmark)
+* [Adding Test Cases] (https://github.com/cmu-db/peloton/wiki/Test-Cases)
+* [Formatting] (https://github.com/cmu-db/peloton/wiki/Formatting)
+* [Remote Access] (https://github.com/cmu-db/peloton/wiki/Remote-Access)
+
+### Development Tools
+* [Eclipse](https://github.com/cmu-db/peloton/wiki/Eclipse)
 * [GDB] (https://github.com/cmu-db/peloton/wiki/GDB)
 * [Valgrind] (https://github.com/cmu-db/peloton/wiki/Valgrind)
 * [Perf] (https://github.com/cmu-db/peloton/wiki/Perf)
 * [Strace] (https://github.com/cmu-db/peloton/wiki/Strace)
 * [Commands](https://github.com/cmu-db/peloton/wiki/Commands)
-* [Adding Test Cases] (https://github.com/cmu-db/peloton/wiki/Test-Cases)
-* [Formatting] (https://github.com/cmu-db/peloton/wiki/Formatting)
-* [Remote Access] (https://github.com/cmu-db/peloton/wiki/Remote-Access)
 
 ### Development Notes
 * [Architecture](https://github.com/cmu-db/peloton/wiki/Architecture)
