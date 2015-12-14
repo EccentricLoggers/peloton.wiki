@@ -69,9 +69,11 @@ We use the `g++` compiler, which is part of the GNU compiler collection. [Here's
 
 We encourage you to use a debugger to find bugs, rather than relying on `printf` statements. Specifically, we recommend `gdb`, the GNU debugger. Most development platforms have a graphical `gdb` front-end, but the command line can already be very helpful for debugging program crashes. You can consider using the curses-based interface for gdb, called `cgdb`.
 
-[Here's](https://github.com/cmu-db/peloton/wiki/GDB) more information on debugging Peloton using gdb.
+[Here's](https://github.com/cmu-db/peloton/wiki/GDB) some information on debugging Peloton using gdb.
 
 If your program behaves in "mysterious" (a.k.a. "non-deterministic" ways), `valgrind` is your friend. It can automatically detect many memory management and threading bugs. In particular, its `memcheck` tool is useful for finding illegal accesses to memory, uninitialized reads and much more. Check out this [blog post](http://billiob.net/blog//20140330_vgdb.html) on the interaction between GDB and Valgrind.
+
+[Here's](https://github.com/cmu-db/peloton/wiki/Valgrind) some information on debugging Peloton using valgrind.
 
 It is a good habit to make sure that Peloton passes all the memchecked unit tests every time you commit a set of changes with `git`.
 
@@ -79,21 +81,19 @@ It is a good habit to make sure that Peloton passes all the memchecked unit test
 
 `Eclipse` is an awesome IDE that provides a nice project workspace, and has an extensible plug-in system for customizing the environment. It is really hard to match the capabilities of Eclipse, in particular its refactoring features, with editors like `emacs` or `vim` and a command line. 
 
-
-There are 
+[Here's](https://github.com/cmu-db/peloton/wiki/Eclipse) some information on setting up Eclipse to develop Peloton.
 
 ## Testing
 
-Unit tests help to improve the correctness of your code and prevent regression. googletest a great unit-testing framework for C++. Use it to write testcases for each class/algorithm that actually try to break it (this is easier if you write your unit tests before you implement the code itself). Include corner cases and try to find off-by-one errors. Use realistic parameters, e.g. dozens of threads and millions of elements in your data structures.
-bcov is a code coverage analysis tool that tells you how much of your code is covered by your unit tests. Using a code coverage tool is probably a case of using a sledgehammer to crack a nut for your (smallish) project, but I found it worth mentioning... especially since my boss wrote it.
+Unit tests are critical for ensuring the correct functionality of your modules and reduce time spent on debugging. It can help prevent regressions. We use `googletest`, a nice unit-testing framework for C++ projects. 
 
-## Profiling
+We encourage you to write unit test cases for each class/algorithm that you have added or modified. For instance, look at this [test suite](https://github.com/cmu-db/peloton/blob/master/tests/storage/tuple_test.cpp) for testing the functionality of tuples. Try to come up with test cases that make sure that the module exhibits the desired behavior. Some developers even suggest writing the unit tests before implementing the code. Make sure that you include corner cases, and try to find off-by-one errors.
 
-Profilers help you to understand the performance of your program (and the environment it is running in). As profiling is probably not required for assignments/projects (but may help!), I keep this section short. To put it bluntly: Avoid oprofile (and gprof), prefer perf. It is easy to use perf and it helps you understand where you spend your CPU cycles, how many cache misses you produce and much more.
-If you qualify for a student license, you can get Intel® VTune™ for free. Check it out, it's complex but amazing.
+`gcov` is a code coverage analysis tool that tells us how much of the code base is covered by the unit tests. We have already integrated it in our build system.
 
-These tools are installed by the `Vagrantfile`.
+## Profilers
 
- * eclipse-4.4 [Eclipse Luna](http://difusal.blogspot.com/2014/07/how-to-install-eclipse-luna-44-on-ubuntu.html)
+Profilers help better understand the performance of Peloton and the environment in which it is running. We suggest `perf` and `strace` tools for profiling. [Here's](https://github.com/cmu-db/peloton/wiki/Perf) some information on profiling Peloton using perf.
+ 
  * tmux [Terminal Multiplexer](https://tmux.github.io/)
  * zsh  [Z Shell](http://www.zsh.org/)
