@@ -8,7 +8,7 @@ This page describes the high level architecture of Peloton. As Peloton's fronten
 
 A nice way to get familiar with Peloton's architecture is to track down the life cycle of a query, and see how a it gets executed. A high-level architecture diagram of Peloton is given below.
 
-<img src="https://www.postgresql.org/media/img/developer/backend/flow.gif" width="350">
+<img src="https://www.postgresql.org/media/img/developer/backend/flow.gif" width="400">
 
 Peloton has a multi-threaded architecture. There is a `postmaster` module that takes care of the server startup/termination. When a connection request arrives, it starts off a `backend` (also referred to as `postgres backend`) thread, and hands off the connection to the `backend`. 
 
@@ -28,7 +28,7 @@ Here's some more information on the stages a query has to pass in order to obtai
 
 5. The `executor` recursively steps through the `plan tree` and retrieves rows in the way represented by the plan. The executor makes use of the storage system while scanning relations, performs sorts and joins, evaluates qualifications and finally hands back the `rows` derived.
 
-More information on the Postgres side of things can be found in the [manual](http://www.postgresql.org/docs/current/static/overview.html).
+More information on the Postgres side of things can be found in the [manual](http://www.postgresql.org/docs/current/static/overview.html) and in this awesome [tour of PostgreSQL Internals](http://www.postgresql.org/files/developer/tour.pdf) by [Tom Lane](https://en.wikipedia.org/wiki/Tom_Lane_%28computer_scientist%29).
 
 ## Peloton Query Processing
 
