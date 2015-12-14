@@ -16,4 +16,8 @@ After taking over from Postgres, DDL queries would be processed by `peloton_ddl(
 
 ## Plan Execution
 
+Peloton is able to build a executor tree based on a Peloton query plan tree. And then the executor tree would be executed recursively. There are several concepts worthy mentioning with regard to plan execution. Execution context is a set of states associated with certain instance of plan execution, such as parameters and transaction information. One of the advantages of separating execution context from query plan is to implement prepared statement. A planned, mapped query plan can be reused with different parameters so that the time spent for planning and mapping is saved. Besides, the execution consists of two steps. The execution tree has to be initialized and then executed. The code entry point for this part is at `src/backend/bridge/dml/executor/plan_executor.cpp`.
+
 ## Plan Caching
+
+Peloton supports prepared statement through plan caching. Currently, user can only make use of prepared statement via connectivity API. `PREPARE` and `EXECUTE` keywords have not been supported yet. To describe how Peloton caches plan, it is necessary to talk about how Postgres implements prepared statements. 
