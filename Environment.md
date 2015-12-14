@@ -48,7 +48,11 @@ Please update or add a `.gitignore` file to exclude unwanted files (e.g. the bui
 
 ## Build System
 
-We use `autotools` for building Peloton. In particular, we use `automake` for automatically generating `Makefile.in` files. You will probably only need to add file names to existing automake files, or create an automake file similar to an already existing one in your project. Here's a short [tutorial](https://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html) on `autotools` in case you are curious.
+We use `autotools` for building Peloton. In particular, we use `automake` for automatically generating `Makefile.in` files. You will probably only need to add file names to existing automake files (with extension `.am`), or create an automake file similar to an already existing one in your project. 
+
+Each module in Peloton has its own automake file. For instance, here's the [Makefile.am](https://github.com/cmu-db/peloton/blob/master/src/backend/storage/Makefile.am) within the storage (`src/backend/storage`) module. If we want add another file `foo.cpp` within the storage module, then we should add it to `storage_FILES` in the Makefile.am. On the other hand, if we want to add a new `baz` module, then we can create a new Makefile.am similar to the one in the storage module, and store it in `src/backend/baz` directory. Then, we can include it in the higher-level [Makefile.am](https://github.com/cmu-db/peloton/blob/master/src/Makefile.am) within the `src` directory.
+
+In case you are curious about `autotools`, here's a short [tutorial](https://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html).
 
 ## Compiler
 
