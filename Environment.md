@@ -77,13 +77,13 @@ If your program behaves in "mysterious" (a.k.a. "non-deterministic" ways), `valg
 
 It is a good habit to make sure that Peloton passes all the memchecked unit tests every time you commit a set of changes with `git`.
 
-## Integrated Development Environments (IDE)
+## Development Environment
 
 `Eclipse` is an awesome IDE that provides a nice project workspace, and has an extensible plug-in system for customizing the environment. It is really hard to match the capabilities of Eclipse, in particular its refactoring features, with editors like `emacs` or `vim` and a command line. 
 
 [Here's](https://github.com/cmu-db/peloton/wiki/Eclipse) some information on setting up Eclipse to develop Peloton.
 
-## Testing
+## Unit Testing
 
 Unit tests are critical for ensuring the correct functionality of your modules and reduce time spent on debugging. It can help prevent regressions. We use `googletest`, a nice unit-testing framework for C++ projects. 
 
