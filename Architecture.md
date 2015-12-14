@@ -1,10 +1,20 @@
 ## Introduction
 
-Peloton is an in-memory DBMS designed for read-time analytics. It can handle both fast ACID transaction and complex analytical queries on the same database. This page describes the high level architecture of Peloton database for the purpose of development. Since Peloton is very closely integrated with PostgreSQL, please pay attention to the similar concepts or data structure in both sides. For example, there are both Postgres and Peloton query plan nodes exist in the system.
+Peloton is an in-memory DBMS designed for real-time analytics. It can handle both fast ACID transaction and complex analytical queries on the same database. 
 
-## Lift Cycle of a Query
+This page describes the high level architecture of Peloton. As Peloton's frontend is based on the Postgres DBMS, please pay attention to similar concepts and data structures in the two systems. For instance, we use both Postgres and our own Peloton query plan nodes in our system.
 
-A good way to get familiar with Peloton is to track down a query and see how a query is taken and executed. Peloton is able to take user's queries either through `psql` interactive command-line interface, which is exactly the same as PostgreSQL, or through connectivity API programmatically, such as JDBC. Peloton has a multi-threaded architecture. A `Backend` thread would be created by the `Postmaster` for echo connections constructed by users. A connection can be a `psql` session or API managed session. The concept of connection or `Backend` is important when it comes to query plan caching. After backend receives a query, Postgres query planner will take the query as plain string and perform rewriting, planning and optimization. The details of these steps are beyond the scope of this document and you can refer to relevant parts of Postgres documentation if you are interested in. After query planning, a tree of plan in terms of Postgres plan node would be generated. 
+## Life Cycle of a Query
+
+A nice way to get familiar with Peloton's architecture is to track down the life cycle of a query, and see how a it is parsed, planned, and executed. Look at the architecture diagram below.
+
+![Architecture FlowChart](https://www.postgresql.org/media/img/developer/backend/flow.gif)
+
+Peloton has a multi-threaded architecture. There is a `postmaster` module that takes care of the server startup/termination. When a connection request arrives, it starts off a `backend` (also referred to as `postgres backend`) thread, and hands off the connection to the `backend`. 
+
+Peloton can handle user's queries given either through the `psql` interactive command-line interface, which has the same API as the one in Postgres, or given through a programming language middleware API, such as the Java-oriented `JDBC`. A client connection can be, for instance, a `psql` session or a `JDBC` session.
+
+After receiving the query, the `backend` thread parses it, performs query rewriting, and query planning. Finally, it emits a `plan tree` comprising of Postgres plan nodes. More information on this can be found [http://www.postgresql.org/docs/current/static/query-path.html](here).
 
 A query can be further classified into DDL queries and DML queries. The two categories of queries have two different processing paths both in PostgreSQL and in Peloton. In PostgerSQL's architecture, there are four steps for the execution of a DML query. `ExecutorStart()` does some initializations that would initialize Postgres plan node tree into Postgres plan state tree. `ExecutorRun()` invokes the actual execution of the plan state tree. `ExecutorFinish()` and `ExecutorEnd()` clear up the query but are not interesting to us. Peloton takes over the execution path at the time when queries reach `ExecutorRun()` without invoking any Postgres executors. A good code entry point for this part is `sec/postgres/backend/executor/execMain.cpp`. DDL queries would be taken over by Peloton at `ProcessUtility` function in `src/posgres/backend/tcop/utility.cpp`.
 
