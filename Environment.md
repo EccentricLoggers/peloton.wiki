@@ -105,6 +105,5 @@ We suggest the `zsh` shell for development. In particular, along with [oh-my-zsh
 
 ## Epilogue
 
-If you are already comfortable with most of these tools (and maybe even more), and want to hack on Peloton -- then that'
-s awesome ! Drop me a line over [email](jarulraj@cs.cmu.edu).
+If you are already comfortable with most of these tools (and maybe even more), and want to hack on Peloton -- then that's awesome ! Drop me a line over [email](jarulraj@cs.cmu.edu).
 
