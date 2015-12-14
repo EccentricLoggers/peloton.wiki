@@ -25,9 +25,20 @@ Here's a list of C++11 features that you might want to make use of:
 4. STL data structures, such as `unordered_set`, `unordered_map`, etc.
 5. Threads, deleted member functions, lambdas, etc.
 
-Please refrain from using any libraries other than the `STL` (and `googletest` for unit testing) without contacting me. Finally, here are some general guidelines :
+## Comments, Formatting, and Libraries
 
-Please **comment** your code. Comment all the class definitions, non-trivial member functions and variables, and steps in your algorithms. 
+Please **comment** your code. Comment all the class definitions, non-trivial member functions and variables, and all the steps in your algorithms. [Here's](https://github.com/cmu-db/peloton/blob/master/src/backend/storage/tile.h) an example.  
+
+We follow the [Google C++ style guide](https://google.github.io/styleguide/cppguide.html). As they mention in that guide, these rules exist to keep the code base manageable while still allowing coders to use C++ language features productively.
+Make sure that you follow the [naming rules](https://google.github.io/styleguide/cppguide.html#General_Naming_Rules). For instance, use `class UpperCaseCamelCase` for type names, `int lower_case_with_underscores` for variable/method/function names.
+
+Please refrain from using any libraries other than the `STL` (and `googletest` for unit testing) without contacting me.
+ 
+## Directory Structure
+
+Organize source code files into relevant folders based on their functionality. Separate binary files from source files, and production code from testing code. 
+
+In general, the `src` directory contains all the production code, the `test` directory contains all the testing code, and the `build` directory contains all the built binary files. Within the `src` directory, the `src/backend` directory contains all the Peloton files, while the `src/postgres` directory contains all the Postgres files. Within the Peloton directory, `src/backend/storage' contains files related to our storage engine, while `src/backend/index` contains files related to the auxiliary access structures.
 
 These tools are installed by the `Vagrantfile`.
 
