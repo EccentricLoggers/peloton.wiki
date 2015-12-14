@@ -67,16 +67,20 @@ We use the `g++` compiler, which is part of the GNU compiler collection. [Here's
 
 ## Debugging Tools
 
-Use a debugger to find bugs, don't rely on debug output. Good debuggers: GDB (the GNU debugger) and LLVM's LLDB. Most IDEs have a graphical debugger front-end, but the command line can already be very helpful when your program crashes. There's a curses-based interface for gdb, called cgdb that I can recommend. Little known fact: GDB now supports (limited) reverse debugging.
+We encourage you to use a debugger to find bugs, rather than relying on `printf` statements. Specifically, we recommend `gdb`, the GNU debugger. Most development platforms have a graphical `gdb` front-end, but the command line can already be very helpful for debugging program crashes. You can consider using the curses-based interface for gdb, called `cgdb`.
 
-If your program behaves somehow "indeterministic" or "mysterious", Valgrind is your friend. Valgrind's memcheck finds illegal accesses to memory, uninitialized reads and much more. The option --db-attach=yes starts the debugger when an error is found. Check out this blog post on the interaction between GDB and Valgrind.
-Valgrind's Helgrind and DRD can help you find thread-related problems. This short blog post gives some helpful advise on how to detect the cause of a deadlock. A significantly faster and only marginally less thorough alternative to Valgrind's memcheck is AddressSanitizer.
+[Here's](https://github.com/cmu-db/peloton/wiki/GDB) more information on debugging Peloton using gdb.
 
-Before making a commit in your SCM system, make sure your program is memchecked and passes all unit tests.
+If your program behaves in "mysterious" (a.k.a. "non-deterministic" ways), `valgrind` is your friend. It can automatically detect many memory management and threading bugs. In particular, its `memcheck` tool is useful for finding illegal accesses to memory, uninitialized reads and much more. Check out this [blog post](http://billiob.net/blog//20140330_vgdb.html) on the interaction between GDB and Valgrind.
 
-## Integrated Development Environments (IDEs)
+It is a good habit to make sure that Peloton passes all the memchecked unit tests every time you commit a set of changes with `git`.
 
-If you prefer an IDE over a setup with just an editor and a command line, Eclipse with CDT is a good (but heavyweight) cross-platform IDE. KDevelop is also a good choice for KDE users. Both have the advantage, that you can easily import make-based projects and build your programs from within the IDE using make. C++ guru (and Microsoft employee) Herb Sutter recommends the free version of Microsoft Visual C++ for Windows users.
+## Integrated Development Environments (IDE)
+
+`Eclipse` is an awesome IDE that provides a nice project workspace, and has an extensible plug-in system for customizing the environment. It is really hard to match the capabilities of Eclipse, in particular its refactoring features, with editors like `emacs` or `vim` and a command line. 
+
+
+There are 
 
 ## Testing
 
@@ -87,19 +91,6 @@ bcov is a code coverage analysis tool that tells you how much of your code is co
 
 Profilers help you to understand the performance of your program (and the environment it is running in). As profiling is probably not required for assignments/projects (but may help!), I keep this section short. To put it bluntly: Avoid oprofile (and gprof), prefer perf. It is easy to use perf and it helps you understand where you spend your CPU cycles, how many cache misses you produce and much more.
 If you qualify for a student license, you can get Intel® VTune™ for free. Check it out, it's complex but amazing.
-
-## Eclipse Setup
-
-We use `Eclipse` for development. First, install the [EGit plug-in](https://www.eclipse.org/egit/?gclid) that enables Eclipse to work with Git repositories.
-
-1.  Create a new workspace for Eclipse (if necessary).
-2.  Select `File -> Import -> Git -> Projects` from Git.
-3.  When the next panel comes up, click the `Clone` button. In the next window, enter the path to the Github repository into the URI field at Location: `git@github.com:cmu-db/peloton.git`. Then, click `Next`.
-4.  In the next panel you can select which branches you wish to clone from the remote repository. You most likely only need to clone the `master` branch. Then, click `Next`.
-5.  Select the location on your local machine where you wish to store your cloned repository. You can leave the other defaults. Then, click `Finish`.    
-6.  It will now begin to pull down the repository. Once it’s finished, select `peloton`. Then, click `Next`.
-7.  In the next panel, select the `Import Existing Projects` option at the top. Then, click `Next`.
-8.  In the next page, select the `peloton` checkbox. Click `Finish`. Have fun hacking !
 
 These tools are installed by the `Vagrantfile`.
 
