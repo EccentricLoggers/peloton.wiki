@@ -102,3 +102,9 @@ A terminal multiplexer lets you switch easily between several programs in one te
 ## Shell
 
 We suggest the `zsh` shell for development. In particular, along with [oh-my-zsh](https://github.com/robbyrussell/oh-my-zsh), it provides an amazing command line experience with its autocomplete features. [Here's](http://mikebuss.com/2014/02/02/a-beautiful-productive-terminal-experience/) more information on improving the terminal experience.
+
+## Epilogue
+
+If you are already comfortable with most of these tools (and maybe even more), and want to hack on Peloton -- then that'
+s awesome ! Drop me a line over [email](jarulraj@cs.cmu.edu).
+
