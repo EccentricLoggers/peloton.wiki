@@ -95,5 +95,10 @@ We encourage you to write unit test cases for each class/algorithm that you have
 
 Profilers help better understand the performance of Peloton and the environment in which it is running. We suggest `perf` and `strace` tools for profiling. [Here's](https://github.com/cmu-db/peloton/wiki/Perf) some information on profiling Peloton using perf.
  
- * tmux [Terminal Multiplexer](https://tmux.github.io/)
- * zsh  [Z Shell](http://www.zsh.org/)
+## Terminal Multiplexer
+
+A terminal multiplexer lets you switch easily between several programs in one terminal. This is particularly useful if you are benchmarking or developing on a remote server. We recommend the `tmux` tool. [Here's](http://lukaszwrobel.pl/blog/tmux-tutorial-split-terminal-windows-easily) a short tutorial, and [here's](http://www.dayid.org/comp/tm.html) a nice cheat sheet.
+
+## Shell
+
+We suggest the `zsh` shell for development. In particular, along with [oh-my-zsh](https://github.com/robbyrussell/oh-my-zsh), it provides an amazing command line experience with its autocomplete features. [Here's](http://mikebuss.com/2014/02/02/a-beautiful-productive-terminal-experience/) more information on improving the terminal experience.
