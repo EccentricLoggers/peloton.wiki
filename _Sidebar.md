@@ -19,10 +19,6 @@
 * [Formatting] (https://github.com/cmu-db/peloton/wiki/Formatting)
 * [Remote Access] (https://github.com/cmu-db/peloton/wiki/Remote-Access)
 
-### Documentation
-* [Understanding Postgres](https://github.com/cmu-db/peloton/wiki/Postgres)
-* [Postgres Modifications](https://github.com/cmu-db/peloton/wiki/Postgres-Modifications)
-
 ### Development Notes
 * [Architecture](https://github.com/cmu-db/peloton/wiki/Architecture)
 * [Fork](https://github.com/cmu-db/peloton/wiki/Notes-Fork)
@@ -30,9 +26,12 @@
 * [Storage Engine](https://github.com/cmu-db/peloton/wiki/Notes-Storage-Engine)
 * [DDL](https://github.com/cmu-db/peloton/wiki/Notes-DDL)
 * [Logging](https://github.com/cmu-db/peloton/wiki/Notes-Logging)
-* [Plan Mapping](https://github.com/cmu-db/peloton/wiki/Notes-Mapping)
 * [Visibility](https://github.com/cmu-db/peloton/wiki/Notes-Visibility)
 * [Expression System](https://github.com/cmu-db/peloton/wiki/Understanding-Postgres-Expression-System)
 * [Query Plans](https://github.com/cmu-db/peloton/wiki/Demystifying-Postgres's-Query-Plans)
 * [MVCC](https://github.com/cmu-db/peloton/wiki/Pending-Issues-in-MVCC)
 * [Plan Caching](https://github.com/cmu-db/peloton/wiki/Plan-Caching)
+
+### Postgres Notes
+* [Understanding Postgres](https://github.com/cmu-db/peloton/wiki/Postgres)
+* [Postgres Modifications](https://github.com/cmu-db/peloton/wiki/Postgres-Modifications)
