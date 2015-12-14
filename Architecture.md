@@ -33,6 +33,9 @@ The third step is `execute`. This is triggered by client code and a prepared sta
 Peloton make use of the name of the plan as key for plan caching. The value is a shared pointer of type `AbstractPlan`. Least Recently Used or LRU replacement policy is used. Since a cached plan is only meaningful within a connection, no synchronization is needed to manipulate the per-connection plan cache.
 
 Here are a bunch of useful pointers to relevant locations of the code base:
+
 Postgres main loop: `PostgreMain()`: `src/postgres/backend/tcop/postgres.cpp`;
+
 Simple query entry: `exec_simple_query()`: `src/postgres/backend/tcop/postgres.cpp`;
+
 Peloton plan cache: `src/backend/common/cache.h`.
