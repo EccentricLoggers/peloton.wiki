@@ -7,7 +7,7 @@
 * [FAQ] (https://github.com/cmu-db/peloton/wiki/FAQ)
 
 ### Development
-* [Environment Setup](https://github.com/cmu-db/peloton/wiki/Environment-Setup)
+* [Environment](https://github.com/cmu-db/peloton/wiki/Environment)
 * [Testing] (https://github.com/cmu-db/peloton/wiki/Testing)
 * [OLTP Benchmark] (https://github.com/cmu-db/peloton/wiki/OLTPBenchmark)
 * [GDB] (https://github.com/cmu-db/peloton/wiki/GDB)
