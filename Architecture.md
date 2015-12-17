@@ -6,7 +6,7 @@ This page describes the high level architecture of Peloton. As Peloton's fronten
 
 ## Life Cycle of a Query
 
-A nice way to get familiar with Peloton's architecture is to track down the life cycle of a query, and see how a it gets executed. A high-level architecture diagram of Peloton is given below.
+A nice way to get familiar with Peloton's architecture is to track down the life cycle of a query, and see how it gets executed. A high-level architecture diagram of Peloton is given below.
 
 <img src="https://www.postgresql.org/media/img/developer/backend/flow.gif" width="400">
 
@@ -59,7 +59,7 @@ Peloton then builds an executor tree based on the Peloton query plan tree. It th
 
 `Execution context` is the state associated with an instance of the `plan` execution, such as `parameters` and `transaction` information. By separating the execution context from the query plan, we can support `prepared statements`. A planned and then mapped `query plan` can be reused with different execution contexts. This saves time spent for query planning and mapping. 
 
-After that, query execution consists of two stages. The execution tree has to be initialized (`DInit()`), and then it is executed (`DExecute`). An entry point for this module is [here](https://github.com/cmu-db/peloton/blob/master/src/backend/bridge/dml/executor/plan_executor.cpp)`.
+After that, query execution consists of two stages. The execution tree has to be initialized (`DInit()`), and then it is executed (`DExecute`). An entry point for this module is [here](https://github.com/cmu-db/peloton/blob/master/src/backend/bridge/dml/executor/plan_executor.cpp).
 
 ## Code Base Entry Points
 
