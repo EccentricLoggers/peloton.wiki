@@ -33,6 +33,6 @@
 * [Expression System](https://github.com/cmu-db/peloton/wiki/Understanding-Postgres-Expression-System)
 * [Query Plans](https://github.com/cmu-db/peloton/wiki/Demystifying-Postgres's-Query-Plans)
 * [Plan Caching](https://github.com/cmu-db/peloton/wiki/Plan-Caching)
-* [Join](https://github.com/cmu-db/peloton/wiki/Join)
+* [Join](https://github.com/cmu-db/peloton/wiki/Notes-Join)
 * [Understanding Postgres](https://github.com/cmu-db/peloton/wiki/Postgres)
 * [Postgres Modifications](https://github.com/cmu-db/peloton/wiki/Postgres-Modifications)
