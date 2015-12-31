@@ -6,7 +6,7 @@
 >sh ./packages.sh
 >```
 
-2. Then, go to the [Build Peloton](https://github.com/cmu-db/peloton/wiki/Installation/_edit#build-peloton) step.
+2. Now, go to the [Build Peloton](https://github.com/cmu-db/peloton/wiki/Installation/_edit#build-peloton) step.
 
 ## OSX Quick Setup
 
