@@ -1,5 +1,3 @@
-# Tile Based Architecture
-
 ## Storage Models
 
 There are essentially two ways that DBMSs store data: (1) the n-ary storage model and (2) decomposition storage model. These models prescribe whether the DBMS stores the data in a tuple-centric or in an attribute-centric manner.
