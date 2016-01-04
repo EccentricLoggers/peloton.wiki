@@ -1,7 +1,5 @@
 ## Traditional Storage Models
 
-![Smiley face!](images/logging_sm.png)
-
 There are essentially two ways that DBMSs store data: (1) the n-ary storage model and (2) decomposition storage model. These models prescribe whether the DBMS stores the data in a tuple-centric or in an attribute-centric manner.
 
 `N-ary storage model` (NSM) works well for OLTP workloads because the queries in transactions tend to operate only on an individual entity in the database at a time (e.g., a single customer record), and thus they need to access most (if not all) of the attributes for that entity. It is also ideal for insert-heavy workloads, because the DBMS can add tuples to the table using a single write. But, it is not a good choice for analytical queries in OLAP workloads. This is because these queries tend to access multiple entities in a table at the same time. These queries also typically only access a subset of the attributes for each entity. For example, a query might only analyze the location attribute for all of the customer records within a particular geographic region. But NSM-based DBMSs can only read tables tuple-at-a-time, and therefore they process the data in a tuple-centric manner within their query operators.
@@ -14,7 +12,7 @@ Hence, the NSM and DSM architectures pose a problem for a DBMS supporting HTAP w
 
 This flexible storage model (FSM) is based on tile-oriented architecture. A tile is akin to a vertical/horizontal segment of table. We begin with a description of a storage architecture based on `physical tiles`. We then describe how to hide the layout of these physical tiles from the DBMS’s query processing components through `logical tiles`.
 
-[[https://github.com/cmu-db/peloton/blob/master/images/layout.pdf|alt=layout]]
+![(Layout Diagram)](images/layout.pdf)
 
 ## Physical Tile
 
