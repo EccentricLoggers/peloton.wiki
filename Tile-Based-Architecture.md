@@ -1,4 +1,6 @@
-## Traditional Storage Models
+We now provide the motivation for and a detailed description of the tile based architecture of Peloton.
+
+## N-ary Storage Model (NSM)
 
 There are essentially two ways that DBMSs store data: (1) the n-ary storage model and (2) decomposition storage model. These models prescribe whether the DBMS stores the data in a tuple-centric or in an attribute-centric manner.
 
@@ -7,6 +9,8 @@ There are essentially two ways that DBMSs store data: (1) the n-ary storage mode
 ![(NSM Diagram)](images/row.png)
 
 But, it is not a good choice for analytical queries in OLAP workloads. This is because these queries tend to access multiple entities in a table at the same time. These queries also typically only access a subset of the attributes for each entity. For example, a query might only analyze the location attribute for all of the customer records within a particular geographic region. But NSM-based DBMSs can only read tables tuple-at-a-time, and therefore they process the data in a tuple-centric manner within their query operators.
+
+## Decomposition Storage Model (NSM)
 
 An alternate approach, known as the `decomposition storage model` (DSM), stores data attribute-at-a-time. DSM works well for OLAP workloads because the DBMS only retrieves the values belonging to those attributes that are needed by the query. They also process the data attribute-at-a-time, thereby improving the CPU efficiency due to lower interpretation overhead and skipping unnecessary attributes. 
 
@@ -44,4 +48,6 @@ For all the attributes that a column in a logical tile maps to, the DBMS uses th
 
 ## Join Operator in Logical Tile Algebra
 
-The join operator takes in a pair of logical tiles X and Y , and then evaluates the join predicate P(x,y) over them. It constructs an output logical tile by concatenating the schemas of X and Y . Then, while going over every pair of tuples, if it finds a pair satisfying the predicate P , it concatenates them and appends them to the output logical tile. In Figure 14, we note that the output logical tile Z is obtained by concatenating the matching tuple pairs from the input logical tiles X and Y .
+The join operator takes in a pair of logical tiles X and Y , and then evaluates the join predicate P(x,y) over them. It constructs an output logical tile by concatenating the schemas of X and Y . Then, while going over every pair of tuples, if it finds a pair satisfying the predicate P , it concatenates them and appends them to the output logical tile. In the figure shown below, we note that the output logical tile Z is obtained by concatenating the matching tuple pairs from the input logical tiles X and Y.
+
+![(Join Logical Tile Algebra Diagram)](images/join.png)
