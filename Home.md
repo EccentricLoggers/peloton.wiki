@@ -1,4 +1,4 @@
-[![Peloton](http://db.cs.cmu.edu/wordpress/wp-content/uploads/2015/11/peloton.jpg)](http://pelotondb.org/)
+[![Peloton](images/peloton.png)](http://pelotondb.org/)
 
 **Welcome to the Peloton wiki. Please choose your topic from the sidebar on the right.**
 
