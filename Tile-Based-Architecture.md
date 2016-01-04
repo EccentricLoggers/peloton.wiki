@@ -12,7 +12,7 @@ Hence, the NSM and DSM architectures pose a problem for a DBMS supporting HTAP w
 
 This flexible storage model (FSM) is based on tile-oriented architecture. A tile is akin to a vertical/horizontal segment of table. We begin with a description of a storage architecture based on `physical tiles`. We then describe how to hide the layout of these physical tiles from the DBMS’s query processing components through `logical tiles`.
 
-![(Layout Diagram)](images/logging_sm.png)
+![(Layout Diagram)](images/layout.png)
 
 ## Physical Tile
 
