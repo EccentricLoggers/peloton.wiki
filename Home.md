@@ -1,4 +1,4 @@
-[![Peloton](images/peloton.png)](http://pelotondb.org/)
+![Peloton](images/peloton.png)
 
 **Welcome to the Peloton wiki. Please choose your topic from the sidebar on the right.**
 
