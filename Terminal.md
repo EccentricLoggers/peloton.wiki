@@ -6,7 +6,7 @@ Pelonton's interactive terminal allows you to interactively enter, edit, and exe
 
 Here is a [shell script](https://github.com/cmu-db/peloton/blob/master/scripts/oltpbenchmark/bootstrap_peloton.sh) that you can use to bootstrap peloton easily.
 
-Here are the steps you need to follow to get access to a terminal :
+Now, we describe in detail the steps present in that shell script that you need to follow to get access to a terminal :
 
 ## Create a data directory (if needed)
 
