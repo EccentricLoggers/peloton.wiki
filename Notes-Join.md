@@ -5,3 +5,4 @@ Known issues:
 1. sort with null value. The order by executor does not fully support attributes with null value. I fixed some cases, such as sorting null string value. But int null values seem to become a “0” after sorting.
 2. merge join executor now assumes that rows whose values are the same appear in the same tile.
 3. There are some duplicated codes in the outer join operations. They can be further abstracted as some kind of outer join operation class. Left join, right join and full join can be an instance of such class.
+4. Semi Join and Anti Join is not supported yet.
