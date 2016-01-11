@@ -30,7 +30,7 @@
 * [Storage Engine](https://github.com/cmu-db/peloton/wiki/Notes-Storage-Engine)
 * [MVCC](https://github.com/cmu-db/peloton/wiki/MVCC)
 * [DDL](https://github.com/cmu-db/peloton/wiki/Notes-DDL)
-* [Logging](https://github.com/cmu-db/peloton/wiki/Notes-Logging)
+* [Write-Ahead Logging](https://github.com/cmu-db/peloton/wiki/Write-Ahead-Logging)
 * [Expression System](https://github.com/cmu-db/peloton/wiki/Understanding-Postgres-Expression-System)
 * [Query Plans](https://github.com/cmu-db/peloton/wiki/Demystifying-Postgres's-Query-Plans)
 * [Plan Caching](https://github.com/cmu-db/peloton/wiki/Plan-Caching)
