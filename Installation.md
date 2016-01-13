@@ -35,6 +35,8 @@
 
 ## Build Peloton
 
+First, make sure that you have installed all the software dependencies of Peloton by following the instructions given above in `Ubuntu Quick Setup` or `OSX Quick Setup` depending on your machine. 
+
 1. Run bootstrap 
 >```  
 >./bootstrap  
