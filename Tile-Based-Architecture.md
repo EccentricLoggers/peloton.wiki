@@ -32,6 +32,8 @@ The fundamental physical storage unit of the DBMS is a tile tuple. Informally, a
 
 Consider the table layout shown above. The table comprises of three tile groups (A, B, C), that each contain a disparate number of physical tiles. The tile group A consists of two tiles (A-1, A-2). The tile A-1 contains the first three attributes (ID, IMAGE-ID, NAME) of the table, while the tile A-2 contains the remaining two attributes (PRICE, DATA). These two tiles form the tile group A.
 
+**SOURCE CODE**: [Physical tile](https://github.com/cmu-db/peloton/blob/master/src/backend/storage/tile.h) and [tile group](https://github.com/cmu-db/peloton/blob/master/src/backend/storage/tile_group.h).
+
 ## Logical Tile
 
 An architecture based on physical tiles enables the DBMS to organize data in any possible layout that works well for the HTAP workload. The problem with storing data in different layouts, how- ever, is that it is difficult to efficiently execute queries over this data.
@@ -46,8 +48,12 @@ The value stored in the first column of the first row of X represents the values
 
 For all the attributes that a column in a logical tile maps to, the DBMS uses the same list of tuple offsets during materialization. It is possible for two columns in a logical tile (with unique offset lists) to map to the same attribute in a physical tile. This is exemplified by the second and the third columns of X. To simplify the abstraction, we restrict logical tiles from referring to other logical tiles, meaning that every logical tile column maps to an attribute in a physical tile.
 
+**SOURCE CODE**: [Logical tile](https://github.com/cmu-db/peloton/blob/master/src/backend/executor/logical_tile.h).
+
 ## Join Operator in Logical Tile Algebra
 
 The join operator takes in a pair of logical tiles X and Y , and then evaluates the join predicate P(x,y) over them. It constructs an output logical tile by concatenating the schemas of X and Y . Then, while going over every pair of tuples, if it finds a pair satisfying the predicate P , it concatenates them and appends them to the output logical tile. In the figure shown below, we note that the output logical tile Z is obtained by concatenating the matching tuple pairs from the input logical tiles X and Y.
 
 ![(Join Logical Tile Algebra Diagram)](images/join.png)
+
+**SOURCE CODE**: [Nested Loop Join Executor](https://github.com/cmu-db/peloton/blob/master/src/backend/executor/nested_loop_join_executor.cpp).
