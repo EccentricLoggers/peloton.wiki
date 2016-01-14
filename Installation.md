@@ -31,11 +31,18 @@
 >```
 >vagrant ssh
 >```
+
 5. Now, go to the [Build Peloton](https://github.com/cmu-db/peloton/wiki/Installation/#build-peloton) step.
+
+6. In case you wish to [reload](https://docs.vagrantup.com/v2/cli/reload.html) the virtual machine so that any changes made in the Vagrantfile take effect, use this command:
+
+```
+vagrant reload --provision
+```
 
 ## Build Peloton
 
-First, make sure that you have installed all the software dependencies of Peloton by following the instructions given above in `Ubuntu Quick Setup` or `OSX Quick Setup` depending on your machine. 
+Before building `peloton`, make sure that you have installed all its software dependencies by following the instructions given above in `Ubuntu Quick Setup` or `OSX Quick Setup` depending on your machine. 
 
 1. Run bootstrap 
 >```  
