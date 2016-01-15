@@ -9,6 +9,8 @@
 
 ### Running the Benchmark
 
+Before running any benchmark clients, ensure that you have started the Peloton server. You can start the server using `pgctl`.
+
 The following command first loads the ycsb database (`create=true` `load=true`), and then runs the workload described in the `scripts/oltpbenchmark/peloton_ycsb_config.xml` file. The results (latency, throughput) are summarized into 5 second buckets (-s 5), and the output is written into two files: `outputfile.res` (aggregated) and `outputfile.raw` (detailed).
 
 	## Run the benchmark on Peloton
