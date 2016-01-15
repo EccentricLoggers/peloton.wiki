@@ -3,7 +3,7 @@
 
 ### Installation
 * [Installation] (https://github.com/cmu-db/peloton/wiki/Installation)
-* [Terminal] (https://github.com/cmu-db/peloton/wiki/Terminal)
+* [Usage] (https://github.com/cmu-db/peloton/wiki/Terminal)
 * [FAQ] (https://github.com/cmu-db/peloton/wiki/FAQ)
 
 ### Development
