@@ -1,5 +1,7 @@
 ### Installation
 
+Follow these steps to install `oltpbenchmark` suite.
+
 	## Clone the oltpbench Git Repository
 	git clone https://github.com/oltpbenchmark/oltpbench.git
 	
@@ -18,3 +20,7 @@ The following command first loads the ycsb database (`create=true` `load=true`),
 	scripts/oltpbenchmark/peloton_ycsb_config.xml \
 	--create=true --load=true --execute=true -s 5 \
 	-o outputfile
+
+## Helper shell script    
+
+Here is a [shell script](https://github.com/cmu-db/peloton/blob/master/scripts/oltpbenchmark/bootstrap_peloton.sh) that you can use to bootstrap peloton and run `YCSB` benchmark.
