@@ -48,3 +48,13 @@ We have our own expression system in Peloton. We transform the [Postgres express
 The code related to our expression system is located under `src/backend/expression`. There are several file containing utility functions like this one containing [date-related functions](https://github.com/cmu-db/peloton/blob/master/src/backend/expression/date_functions.h).
 
 The expression system is tightly coupled with our type system. The type system is based on an abstract data type called `Value`. The associated code is located [here](https://github.com/cmu-db/peloton/blob/master/src/backend/common/value.h).
+
+## Adding an operator
+
+Adding an operator will involve working with our `plan mapper`, `execution engine`, and the `expression system`. 
+
+It will probably involve changes in the [plan mapper](https://github.com/cmu-db/peloton/blob/master/src/backend/bridge/dml/mapper/mapper.cpp), the [plan executor](https://github.com/cmu-db/peloton/blob/master/src/backend/bridge/dml/executor/plan_executor.cpp), and the [execution engine](https://github.com/cmu-db/peloton/blob/master/src/backend/executor/). 
+
+## Example operator
+
+TODO: It will be nice if we can add a simple example operator, and show the changes required in Peloton to support it.
