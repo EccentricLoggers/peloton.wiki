@@ -28,7 +28,7 @@
 * [Query Plan](https://github.com/cmu-db/peloton/wiki/Query-Plan)
 * [Adding an Operator](https://github.com/cmu-db/peloton/wiki/Adding-an-SQL-Operator)
 * [Fork](https://github.com/cmu-db/peloton/wiki/Notes-Fork)
-* [Expression System](https://github.com/cmu-db/peloton/wiki/Understanding-Postgres-Expression-System)
+* [Expression System](https://github.com/cmu-db/peloton/wiki/Postgres-Expression-System)
 * [Concurrency Control](https://github.com/cmu-db/peloton/wiki/MVCC)
 * [Join](https://github.com/cmu-db/peloton/wiki/Notes-Join)
 * [Write-Ahead Logging](https://github.com/cmu-db/peloton/wiki/Write-Ahead-Logging)
