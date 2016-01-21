@@ -43,7 +43,7 @@ After that, query execution consists of two stages. The execution tree has to be
 
 ## Expression System
 
-We have our own expression system in Peloton. We transform the [Postgres expressions](https://github.com/cmu-db/peloton/wiki/Postgres-Expression-System) into Peloton expressions, and evaluate them. All the expressions are based on the (abstract expression class)[https://github.com/cmu-db/peloton/blob/master/src/backend/expression/abstract_expression.h]. 
+We have our own expression system in Peloton. We transform the [Postgres expressions](https://github.com/cmu-db/peloton/wiki/Postgres-Expression-System) into Peloton expressions, and evaluate them. All the expressions are based on the [abstract expression class](https://github.com/cmu-db/peloton/blob/master/src/backend/expression/abstract_expression.h). 
 
 The code related to our expression system is located under `src/backend/expression`. There are several file containing utility functions like this one containing [date-related functions](https://github.com/cmu-db/peloton/blob/master/src/backend/expression/date_functions.h).
 
