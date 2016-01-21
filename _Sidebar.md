@@ -30,7 +30,7 @@
 * [Concurrency Control](https://github.com/cmu-db/peloton/wiki/MVCC)
 * [Write-Ahead Logging](https://github.com/cmu-db/peloton/wiki/Write-Ahead-Logging)
 * [Expression System](https://github.com/cmu-db/peloton/wiki/Understanding-Postgres-Expression-System)
-* [Query Plans](https://github.com/cmu-db/peloton/wiki/Demystifying-Postgres's-Query-Plans)
+* [Query Plans](https://github.com/cmu-db/peloton/wiki/Query-Plans)
 * [Plan Caching](https://github.com/cmu-db/peloton/wiki/Plan-Caching)
 * [Join](https://github.com/cmu-db/peloton/wiki/Notes-Join)
 * [DDL](https://github.com/cmu-db/peloton/wiki/Notes-DDL)
