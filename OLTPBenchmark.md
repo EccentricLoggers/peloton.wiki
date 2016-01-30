@@ -2,8 +2,8 @@
 
 Follow these steps to install `oltpbenchmark` suite.
 
-	## Clone the oltpbench Git Repository
-	git clone https://github.com/oltpbenchmark/oltpbench.git
+	## Clone our customized oltpbench Git Repository
+	git clone https://github.com/cmu-db/oltpbench.git
 	
 	## Compile OLTP-Benchmark using the provided Ant script
 	ant
