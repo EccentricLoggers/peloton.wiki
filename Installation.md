@@ -2,8 +2,7 @@
 
 1. Install the packages in this [package list](https://github.com/cmu-db/peloton/blob/master/scripts/vagrant/packages.sh)
 >```
->wget https://raw.githubusercontent.com/cmu-db/peloton/master/scripts/vagrant/packages.sh
->sudo sh ./packages.sh
+>sudo sh ./scripts/vagrant/packages.sh
 >```
 
 2. Now, go to the [Build Peloton](https://github.com/cmu-db/peloton/wiki/Installation#build-peloton) step.
