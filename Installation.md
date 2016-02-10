@@ -1,8 +1,9 @@
 ## Ubuntu Quick Setup
 
-1. Install the packages in this [package list](https://github.com/cmu-db/peloton/blob/master/scripts/vagrant/packages.sh)
+1. Install the packages in the [package list](https://github.com/cmu-db/peloton/blob/master/scripts/installation/packages.sh) using this script.
+
 >```
->sudo sh ./scripts/vagrant/packages.sh
+>sudo sh ./scripts/installation/packages.sh
 >```
 
 2. Now, go to the [Build Peloton](https://github.com/cmu-db/peloton/wiki/Installation#build-peloton) step.
