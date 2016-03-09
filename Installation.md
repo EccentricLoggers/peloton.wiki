@@ -51,7 +51,7 @@ Before building `peloton`, make sure that you have installed all its software de
 >./bootstrap  
 >```
 
-2. Go the build directory and run configure
+2. Enter the build directory and run configure
 >```
 >cd build
 >../configure  
@@ -63,8 +63,8 @@ Before building `peloton`, make sure that you have installed all its software de
 >sudo make -j4 install
 >```
 
-4. Update paths in `.zshrc` or `.bashrc` or your favorite shell's startup file :
+4. Update the paths in `.zshrc` or `.bashrc` or your favorite shell's startup file :
 >```
->export PATH=/usr/local/peloton/bin:$PATH
+>export PATH=/usr/local/bin:$PATH
 >export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 >```
