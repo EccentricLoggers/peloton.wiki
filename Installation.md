@@ -58,6 +58,6 @@ Before building `peloton`, make sure that you have installed all its software de
 
 3. Build and install Peloton
 >```
->make -j4  
->sudo make -j4 install
+>make
+>sudo make install
 >```
