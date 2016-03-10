@@ -1,7 +1,6 @@
 ## Ubuntu Quick Setup
 
 1. Install the packages in the [package list](https://github.com/cmu-db/peloton/blob/master/scripts/installation/packages.sh) using this script.
-
 >```
 >sudo sh ./scripts/installation/packages.sh
 >```
@@ -61,10 +60,4 @@ Before building `peloton`, make sure that you have installed all its software de
 >```
 >make -j4  
 >sudo make -j4 install
->```
-
-4. Update the paths in `.zshrc` or `.bashrc` or your favorite shell's startup file :
->```
->export PATH=/usr/local/bin:$PATH
->export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 >```
