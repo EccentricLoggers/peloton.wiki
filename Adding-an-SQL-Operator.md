@@ -39,7 +39,7 @@ Peloton then builds an executor tree based on the Peloton query plan tree. It th
 
 `Execution context` is the state associated with an instance of the `plan` execution, such as `parameters` and `transaction` information. By separating the execution context from the query plan, we can support `prepared statements`. A planned and then mapped `query plan` can be reused with different execution contexts. This saves time spent for query planning and mapping. 
 
-After that, query execution consists of two stages. The execution tree has to be initialized (`DInit()`), and then it is executed (`DExecute`). An entry point for this module is [here](https://github.com/cmu-db/peloton/blob/master/src/backend/bridge/dml/executor/plan_executor.cpp).
+After that, query execution consists of two stages. The execution tree has to be initialized (`DInit()`), and then it is executed (`DExecute()`). An entry point for this module is [here](https://github.com/cmu-db/peloton/blob/master/src/backend/bridge/dml/executor/plan_executor.cpp).
 
 ## Expression System
 
@@ -57,4 +57,15 @@ It will probably involve changes in the [plan mapper](https://github.com/cmu-db/
 
 ## Example operator
 
-TODO: It will be nice if we can add a simple example operator, and show the changes required in Peloton to support it.
+In this paragraph, we show how to support `like` operator in Peloton by slightly modifying the source code. Peloton reuses Postgres' expression system and transforms Postgres expressions into Peloton expressions. The related functions are implemented in [expr_transformer.cpp](https://github.com/cmu-db/peloton/blob/master/src/backend/bridge/dml/expr/expr_transformer.cpp). 
+In particular, `TransformExpr()` is responsible for performing the expression transformation.
+As the plan node associated to the `like` operator is tagged with `T_OpExpr`, `TransformExpr()` invokes `TransformOp()` in order to search for the correct expression type in Peloton using `pg_func_id`, which is the operator's unique ID in Postgres. The mapping information is recorded in an unordered map called `kPgFuncMap`, written in [pg_func_map.cpp](https://github.com/cmu-db/peloton/blob/master/src/backend/bridge/dml/expr/pg_func_map.cpp). The value of `pg_func_id` for `like` operator can be either 850 (char type) or 1631 (varchar type and text type), so we add the following two lines in [pg_func_map.cpp](https://github.com/cmu-db/peloton/blob/master/src/backend/bridge/dml/expr/pg_func_map.cpp):
+```c++
+{850, {EXPRESSION_TYPE_COMPARE_LIKE, 2}},
+{1631, {EXPRESSION_TYPE_COMPARE_LIKE, 2}},
+```
+
+`EXPRESSION_TYPE_COMPARE_LIKE` is the unique expression identifier for `like` operator in Peloton, which must be defined in [types.h](https://github.com/cmu-db/peloton/blob/master/src/backend/common/types.h). 
+Now we have successfully mapped the `like` operator from Postgres expression to Peloton expression. The next step is to tell Peloton how to execute `like`. Since `like` is a comparison operator, `ExpressionUtil::ComparisonFactory()` in [expression_util.cpp](https://github.com/cmu-db/peloton/blob/master/src/backend/expression/expression_util.cpp) will be called to perform the execution logic implemented for `like`. Just like other comparison operators, the only thing we need to do for supporting the execution of `like` is to add `EXPRESSION_TYPE_COMPARE_LIKE` into the switch-case statement in `ExpressionUtil::ComparisonFactory()`, and the detailed execution logic has already been implemented in the class `CmpLike`. 
+
+Following the instructions described above, you can also implement any other operators on your own by adding a few lines of code to Peloton.
