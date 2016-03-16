@@ -13,13 +13,14 @@ Follow these steps to install `oltpbenchmark` suite.
 
 Before running any benchmark clients, ensure that you have started the Peloton server. You can start the server using `pg_ctl`, as described [here](https://github.com/cmu-db/peloton/wiki/Terminal#start-the-peloton-server).
 
-The following command first loads the ycsb database (`create=true` `load=true`), and then runs the workload described in the `scripts/oltpbenchmark/peloton_ycsb_config.xml` file. The results (latency, throughput) are summarized into 5 second buckets (-s 5), and the output is written into two files: `outputfile.res` (aggregated) and `outputfile.raw` (detailed).
+The following command first loads the ycsb database (`create=true` `load=true`), and then runs the workload described in the `config/peloton_ycsb_config.xml` file. The results (latency, throughput) are summarized into 5 second buckets (-s 5), and the output is written into two files: `outputfile.res` (aggregated) and `outputfile.raw` (detailed).
 
 	## Run the benchmark on Peloton
-	./oltpbenchmark -b ycsb -c \
-	scripts/oltpbenchmark/peloton_ycsb_config.xml \
-	--create=true --load=true --execute=true -s 5 \
-	-o outputfile
+        ./oltpbenchmark -b ycsb \
+        -c config/peloton_ycsb_config.xml \
+        --create=true --load=true --execute=true \ 
+        -s 5 \
+        -o outputfile
 
 ## Helper shell script    
 
