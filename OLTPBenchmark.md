@@ -16,11 +16,11 @@ Before running any benchmark clients, ensure that you have started the Peloton s
 The following command first loads the ycsb database (`create=true` `load=true`), and then runs the workload described in the `config/peloton_ycsb_config.xml` file. The results (latency, throughput) are summarized into 5 second buckets (-s 5), and the output is written into two files: `outputfile.res` (aggregated) and `outputfile.raw` (detailed).
 
 	## Run the benchmark on Peloton
-        ./oltpbenchmark -b ycsb \
-        -c config/peloton_ycsb_config.xml \
-        --create=true --load=true --execute=true \ 
-        -s 5 \
-        -o outputfile
+	./oltpbenchmark -b ycsb 
+	-c config/peloton_ycsb_config.xml 
+	--create=true --load=true --execute=true 
+	-s 5 
+	-o outputfile
 
 ## Helper shell script    
 
