@@ -33,4 +33,12 @@ Since Eclipse Juno a new Scanner Discovery is integrated in CDT version 8.1. Thi
 7.  In the next panel, select the `Import Existing Projects` option at the top. Then, click `Next`.
 8.  In the next page, select the `peloton` checkbox. Click `Finish`. 
 
+## Setup GDB in Eclipse
+0. Check you have run ../configure with -g and -ggdb flag.
+1. Select `Project -> Properties -> Run/Debug Settings`
+2. Click `New` to add a configuration
+3. Click on `Main` tab, enter the project name `Peloton`, and type in the path to executable file peloton into `C/C++ Application`. 
+4. Click on `Arguments` tab, enter the program arguments: '-D $PATH_TO_DATA_DIRECTORY'. Replace $PATH_TO_DATA_DIRECTORY with the absolute path to the directory when you run initdb.
+
+
 Have fun hacking !
