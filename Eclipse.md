@@ -38,7 +38,7 @@ Since Eclipse Juno a new Scanner Discovery is integrated in CDT version 8.1. Thi
 1. Select `Project -> Properties -> Run/Debug Settings`
 2. Click `New` to add a configuration
 3. Click on `Main` tab, enter the project name `Peloton`, and type in the path to executable file peloton into `C/C++ Application`. 
-4. Click on `Arguments` tab, enter the program arguments: '-D $PATH_TO_DATA_DIRECTORY'. Replace $PATH_TO_DATA_DIRECTORY with the absolute path to the directory when you run initdb.
+4. Click on `Arguments` tab, enter the program arguments: `-D $PATH_TO_DATA_DIRECTORY`. Replace `$PATH_TO_DATA_DIRECTORY` with the absolute path to the directory when you run `initdb` in previous steps.
 
 
 Have fun hacking !
