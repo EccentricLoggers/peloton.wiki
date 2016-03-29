@@ -15,6 +15,7 @@
 
 ### Development Tools
 * [Eclipse](https://github.com/cmu-db/peloton/wiki/Eclipse)
+* [Debug Logging](https://github.com/cmu-db/peloton/wiki/Debug-Logging)
 * [GDB] (https://github.com/cmu-db/peloton/wiki/GDB)
 * [Valgrind] (https://github.com/cmu-db/peloton/wiki/Valgrind)
 * [Perf] (https://github.com/cmu-db/peloton/wiki/Perf)
