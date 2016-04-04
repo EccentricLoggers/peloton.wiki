@@ -80,15 +80,27 @@ Ensure previous run is not interrupt during changing commit bits. Otherwise, red
 
 `}`
 
+## Configuration Options
+
+In `postgresql.conf`:
+
+    peloton_logging_mode       
+           invalid             :  disable logging
+           aries               :  enable logging
+    peloton_checkpoint_mode    
+           invalid             :  disable checkpointing
+           normal              :  enable checkpointing
+
+
 ## Unit tests
 
 ### Test commands
 
 `cd build/tests`
 
-`./aries_logging_test`
+`./logging_test`
 
-`./peloton_logging_test`
+`./checkpoint_test`
 
 ### Test cases
 
