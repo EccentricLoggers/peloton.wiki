@@ -15,7 +15,7 @@ This page lists the current status of TPC-H support in Peloton.  For each of the
 | [Query #11](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query11.sql)     | &#x2714;      | |
 | [Query #12](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query12.sql)     | &#x2714;      | |
 | [Query #13](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query13.sql)     | &#x2714;      | |
-| [Query #14](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query14.sql)     | &#x2715;      | |
+| [Query #14](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query14.sql)     | &#x2715;      | Null error. |
 | [Query #15](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query15.sql)     | &#x2715;      | Relies on materialized view.|
 | [Query #16](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query16.sql)     | &#x2714;      | |
 | [Query #17](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query17.sql)     | &#x2715;      | Lacking support for subplans as expressions.|
