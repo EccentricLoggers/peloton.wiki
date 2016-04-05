@@ -22,5 +22,5 @@ This page lists the current status of TPC-H support in Peloton.  For each of the
 | [Query #18](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query18.sql)     | &#x2714;      | |
 | [Query #19](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query19.sql)     | &#x2715;      | Unknown.|
 | [Query #20](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query20.sql)     | &#x2715;      | Lacking support for subplans as expressions.|
-| [Query #21](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query21.sql)     | &#x2715;      | Incorrect mapping from Postgres plan to Peloton plan.|
-| [Query #22](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query22.sql)     | &#x2715;      | Lacking support for ANTI joins. Incorrect mapping from Postgres plan to Peloton plan.|
+| [Query #21](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query21.sql)     | &#x2715;      | Lacking support for ANTI join. Incorrect mapping from Postgres plan to Peloton plan.|
+| [Query #22](https://github.com/oltpbenchmark/oltpbench/blob/master/src/com/oltpbenchmark/benchmarks/tpch/queries/query22.sql)     | &#x2715;      | Lacking support for ANTI join. Incorrect mapping from Postgres plan to Peloton plan.|
