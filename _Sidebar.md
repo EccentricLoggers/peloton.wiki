@@ -36,4 +36,4 @@
 * [DDL](https://github.com/cmu-db/peloton/wiki/Notes-DDL)
 * [Understanding Postgres](https://github.com/cmu-db/peloton/wiki/Postgres)
 * [Postgres Modifications](https://github.com/cmu-db/peloton/wiki/Postgres-Modifications)
-* [TPC-H Status]((https://github.com/cmu-db/peloton/wiki/TPC-H-Status)
+* [TPC-H Status](https://github.com/cmu-db/peloton/wiki/TPC-H-Status)
