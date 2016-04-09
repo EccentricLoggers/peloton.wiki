@@ -8,3 +8,5 @@ Check out the `help` menu for available options.
 You can add or strip headers either to/from a specific file, or all files in a specific directory, or all the files in a pre-specified directory.
 The code has options for these choices.
 
+## Automatic Formatting in Eclipse
+[Setup Guide](https://github.com/cmu-db/peloton/wiki/Eclipse#setup-formatter-in-eclipse)
