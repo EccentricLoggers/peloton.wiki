@@ -25,3 +25,8 @@ The following command first loads the ycsb database (`create=true` `load=true`),
 ## Helper shell script    
 
 Here is a [shell script](https://github.com/cmu-db/peloton/blob/master/scripts/oltpbenchmark/bootstrap_peloton.sh) that you can use to bootstrap peloton and run `YCSB` benchmark.
+
+With this bootstrap script, you need to modify `config/peloton_ycsb_config.xml` with the same default account:
+
+    <username>postgres</username>
+    <password>postgres</password>
