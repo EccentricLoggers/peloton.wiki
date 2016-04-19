@@ -8,6 +8,8 @@ ssh dgb3.narwhal.pdl.cmu.edu
 
 sudo apt-get install default-jdk
 
+sudo apt-get install tmux
+
 sudo apt-get install vim
 
 sudo sh peloton/scripts/installation/packages.sh
