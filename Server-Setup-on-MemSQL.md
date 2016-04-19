@@ -1,0 +1,9 @@
+ssh ops.narwhal.pdl.cmu.edu
+git clone https://github.com/EccentricLoggers/peloton.git
+git clone https://github.com/eric-haibin-lin/oltpbench.git
+
+ssh dgb3.narwhal.pdl.cmu.edu
+
+sudo apt-get install default-jdk
+sudo apt-get install vim
+sudo sh peloton/scripts/installation/packages.sh
