@@ -27,4 +27,4 @@ sudo mkfs.ext4 /dev/sdd
 sudo mount -o discard -t auto /dev/sdd/ ~/ssd/ 
 
 
-#du -sh pl_log0/
+\#du -sh pl_log0/
