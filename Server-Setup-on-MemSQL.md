@@ -6,6 +6,8 @@ git clone https://github.com/eric-haibin-lin/oltpbench.git
 
 ssh dgb3.narwhal.pdl.cmu.edu
 
+sudo apt-get update 
+
 sudo apt-get install default-jdk
 
 sudo apt-get install tmux
