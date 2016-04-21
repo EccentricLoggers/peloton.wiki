@@ -17,3 +17,8 @@ sudo apt-get install vim
 sudo apt-get install ant
 
 sudo sh peloton/scripts/installation/packages.sh
+
+export PATH=/usr/local/peloton/bin:$PATH
+
+export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+
