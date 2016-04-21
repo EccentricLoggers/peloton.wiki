@@ -25,3 +25,6 @@ export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 sudo mkfs.ext4 /dev/sdd
 
 sudo mount -o discard -t auto /dev/sdd/ ~/ssd/ 
+
+
+#du -sh pl_log0/
