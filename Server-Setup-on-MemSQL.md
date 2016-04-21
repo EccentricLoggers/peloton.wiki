@@ -28,3 +28,5 @@ sudo mount -o discard -t auto /dev/sdd/ ~/ssd/
 
 
 \#du -sh pl_log0/
+
+sudo chmod 777 ~/ssd
