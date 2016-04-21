@@ -14,4 +14,6 @@ sudo apt-get install tmux
 
 sudo apt-get install vim
 
+sudo apt-get install ant
+
 sudo sh peloton/scripts/installation/packages.sh
