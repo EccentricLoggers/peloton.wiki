@@ -4,7 +4,8 @@ git clone https://github.com/EccentricLoggers/peloton.git
 
 git clone https://github.com/eric-haibin-lin/oltpbench.git
 
-ssh dgb3.narwhal.pdl.cmu.edu
+ssh to the hostname of your experiment machine.
+ssh dgb`x`.narwhal.pdl.cmu.edu
 
 sudo apt-get update 
 
