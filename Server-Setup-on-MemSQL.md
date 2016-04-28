@@ -1,4 +1,4 @@
-> Github.com is only accessible at narwhal node 
+> Github.com is only accessible at opts.narwhal node 
 
 ssh ops.narwhal.pdl.cmu.edu
 
