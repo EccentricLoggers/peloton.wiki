@@ -12,7 +12,7 @@ ssh dgb`x`.narwhal.pdl.cmu.edu
 
 sudo apt-get update 
 
-sudo sh peloton/scripts/installation/packages.sh
+sudo sh scripts/installation/packages.sh
 
 export PATH=/usr/local/peloton/bin:$PATH
 
