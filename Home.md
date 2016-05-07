@@ -1,15 +1,15 @@
-[![Peloton](http://db.cs.cmu.edu/wordpress/wp-content/uploads/2015/11/peloton.jpg)](http://pelotondb.org/)
 
-**Welcome to the Peloton wiki. Please choose your topic from the sidebar on the right.**
+![image](https://cloud.githubusercontent.com/assets/5545640/15094007/997c59b6-1465-11e6-8e17-76a682220821.png)
 
-## What Is Peloton?
 
-Peloton is an in-memory DBMS designed for real-time analytics. It can handle both fast ACID transactions and complex analytical queries on the same database. 
+![image](https://cloud.githubusercontent.com/assets/5545640/15093991/753acbdc-1465-11e6-8575-b822275837c5.png)
 
-## What Problem Does Peloton Solve?
+![image](https://cloud.githubusercontent.com/assets/5545640/15093995/7bc5b28c-1465-11e6-9aaa-c32ee00b923f.png)
 
-The current trend is to use specialized systems that are optimized for only one of these workloads, and thus require an organization to maintain separate copies of the database. This adds additional cost to deploying a database application in terms of both storage and administration overhead. We present a hybrid DBMS architecture that efficiently supports varied workloads on the same database.
+![image](https://cloud.githubusercontent.com/assets/5545640/15093996/7f581b6a-1465-11e6-8e88-a9b049288677.png)
 
-## How Does Peloton Accomplish Its Goals?
+![image](https://cloud.githubusercontent.com/assets/5545640/15093998/82456d46-1465-11e6-87b7-5238040417ea.png)
 
-Our approach differs from previous methods in that we use a single execution engine that is oblivious to the storage layout of data without sacrificing the performance benefits of the specialized systems. This obviates the need to maintain separate copies of the database in multiple independent systems.
+![image](https://cloud.githubusercontent.com/assets/5545640/15094001/8ad06466-1465-11e6-883e-09057e6e0a6a.png)
+
+<img width="698" alt="screen shot 2016-05-07 at 3 08 15 pm" src="https://cloud.githubusercontent.com/assets/5545640/15094004/9096214c-1465-11e6-863e-c8eb883b44d3.png">
