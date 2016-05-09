@@ -27,6 +27,9 @@ The frontend logger is a global singleton instance. Logging manager ensures all 
 2. **Find min PCID of logs**
 3. **Recover transactions in log between Checkpoint id and persistent commit id**
 4. **Rebuild Indexes**
+
+## Benchmark Result
+
 ![image](https://cloud.githubusercontent.com/assets/5545640/15093991/753acbdc-1465-11e6-8575-b822275837c5.png)
 
 ![image](https://cloud.githubusercontent.com/assets/5545640/15093995/7bc5b28c-1465-11e6-9aaa-c32ee00b923f.png)
