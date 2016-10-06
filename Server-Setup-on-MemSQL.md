@@ -6,6 +6,10 @@ git clone https://github.com/EccentricLoggers/peloton.git
 
 git clone https://github.com/eric-haibin-lin/oltpbench.git
 
+git clone https://github.com/cmu-db/peloton.git
+
+git clone https://github.com/cmu-db/oltpbench.git
+
 > ssh to the hostname of your experiment machine
 
 ssh dgb`x`.narwhal.pdl.cmu.edu
