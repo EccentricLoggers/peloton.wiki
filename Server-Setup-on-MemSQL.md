@@ -2,10 +2,6 @@
 
 ssh ops.narwhal.pdl.cmu.edu
 
-git clone https://github.com/EccentricLoggers/peloton.git
-
-git clone https://github.com/eric-haibin-lin/oltpbench.git
-
 git clone https://github.com/cmu-db/peloton.git
 
 git clone https://github.com/cmu-db/oltpbench.git
