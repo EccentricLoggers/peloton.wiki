@@ -37,9 +37,15 @@ sudo apt-get install default-jdk
 
 sudo apt-get install ant
 
+./oltpbenchmark -b tpcc -c config/peloton_tpcc_config.xml
+
 > Other utility
 
 sudo apt-get install tmux
 
 sudo apt-get install vim
+
+> PSQL
+
+psql "sslmode=disable" -U postgres -h localhost -p 54321
 
