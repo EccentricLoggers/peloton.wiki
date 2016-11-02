@@ -18,18 +18,6 @@ export PATH=/usr/local/peloton/bin:$PATH
 
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 
-> If you want to mount SSD device at ~/ssd
-
-sudo mkfs.ext4 /dev/sdd
-
-sudo mount -o discard -t auto /dev/sdd/ ~/ssd/ 
-
-sudo chmod 777 ~/ssd
-
-> Check the logging directory size
-
-\#du -sh pl_log0/
-
 
 > To run OLTPBench
 
@@ -48,4 +36,17 @@ sudo apt-get install vim
 > PSQL
 
 psql "sslmode=disable" -U postgres -h localhost -p 54321
+
+
+> If you want to mount SSD device at ~/ssd
+
+sudo mkfs.ext4 /dev/sdd
+
+sudo mount -o discard -t auto /dev/sdd/ ~/ssd/ 
+
+sudo chmod 777 ~/ssd
+
+> Check the logging directory size
+
+\#du -sh pl_log0/
 
