@@ -34,6 +34,7 @@ sudo apt-get install tmux
 sudo apt-get install vim
 
 > To enable perf
+
 sudo apt-get install linux-cloud-tools-3.13.0-33-generic
 sudo apt-get install linux-tools-3.13.0-33-generic
 sudo apt-get install linux-tools-common linux-tools-generic
