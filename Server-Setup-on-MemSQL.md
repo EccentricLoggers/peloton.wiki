@@ -43,6 +43,8 @@ sudo apt-get install linux-tools-common linux-tools-generic
 
 sudo sysctl kernel.perf_event_paranoid=-1
 
+sudo sysctl -w vm.max_map_count=1048576
+
 
 > PSQL
 
